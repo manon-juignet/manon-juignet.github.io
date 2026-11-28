@@ -83,6 +83,6 @@ export const tools = [
   { title: 'Schémas et CAO', items: ['QElectroTech', 'SEE Electrical', 'Elec Calc', 'Proteus'] },
   { title: 'Électronique', items: ['Conception et routage de PCB', 'Soudure', 'AOP', 'MOSFET'] },
   { title: 'Terrain', items: ['Vérification de protections clients', 'Mise en service comptage', 'Contrôle d’armoires de comptage'] },
-  { title: 'Normes', items: ['NF C 15-100', 'NF C 13-100', 'NF C 15-400'] },
+  { title: 'Normes', items: ['NF C 15-100', 'NF C 13-100'] },
   { title: 'Langues', items: ['Anglais B1 (TOEIC prévu cette année)'] },
 ]

@@ -33,7 +33,17 @@
 //  - video    : vidéo en tête de galerie, ou absent :
 //               { src: '…mp4', poster: '…webp', caption: '…' }
 //  - github   : lien vers le code, ou null
-//  - details.story  : un bloc par paragraphe (titre + texte)
+//  - skills   : « Compétences mobilisées », en fin de fiche. Le nom renvoie
+//               vers la compétence sur la page Compétences :
+//               [{ name: 'Concevoir', text: 'Ce que j’ai fait…' }]
+//               (name : Concevoir, Vérifier, Maintenir ou Installer)
+//  - details.story  : un bloc par paragraphe (titre + texte), avec ses images :
+//               { title: '…', body: '…', images: ['photo.webp', 'schema.webp'] }
+//               images = noms de fichiers pris dans la galerie du projet
+//               (ou le nom du fichier vidéo, ex. 'video-de-demo.mp4').
+//               Elles s’affichent à côté du paragraphe ; au-delà de 3, en
+//               vignettes. La galerie du bas ne garde que les images qui ne
+//               sont utilisées dans aucun paragraphe.
 //  - details.stats  : les gros chiffres (valeur + explication), ou []
 //  - details.lesson : « Ce que j'en retiens », ou null
 // ===================================================================
@@ -120,12 +130,17 @@ export default [
       { src: 'images/projets/trottinette-electrique/schema-structurel.webp', alt: 'Schéma structurel', caption: 'Schéma structurel', kind: 'schema', w: 723, h: 487 },
     ],
     github: null,
+    skills: [
+      { name: 'Concevoir', text: 'Proposer des solutions techniques liées à l’analyse fonctionnelle' },
+      { name: 'Vérifier', text: 'Identifier les tests et mesures pour valider le fonctionnement du système' },
+    ],
     details: {
       story: [
-        { title: 'L’existant', body: 'Deux batteries 12 V en série (24 V), un moteur à courant continu, un relais et un interrupteur.' },
-        { title: 'La solution', body: 'Un hacheur un quadrant piloté en PWM : MOSFET et diode, AOP en comparateur, NE555 pour le signal triangulaire, potentiomètre pour la consigne et régulateur de tension pour la partie commande.' },
-        { title: 'Ce qui a coincé', body: 'Le condensateur de lissage C4 chauffait ou perturbait le PWM, sans solution trouvée. Les états transitoires du PWM, attribués aux effets capacitifs de la grille du transistor, ont mené à revenir au modèle initial.' },
-        { title: 'Résultats', body: 'La carte a été conçue, mais pas imprimée.' },
+        { title: 'L’existant', body: 'Après démontage : un interrupteur marche/arrêt, un relais de puissance et de commande, deux batteries 12 V en série (24 V), un moteur à courant continu, une chaîne et une roue. La vitesse était unique, avec une commande « tout ou rien » : l’axe d’amélioration retenu est de la rendre variable.', images: ['trottinette-electrique-demontee.webp'] },
+        { title: 'Analyse fonctionnelle', body: 'Le relais est remplacé par un hacheur, et l’interrupteur par un potentiomètre. Sur les chaînes d’information et d’énergie, les éléments de la version améliorée apparaissent en rouge. Un variateur à un seul quadrant a été retenu pour respecter les contraintes de temps et de coût.', images: ['chaine-d-information-et-d-energie-avec-les-amelior.webp', 'schema-structurel.webp'] },
+        { title: 'La solution', body: 'Le hacheur, sans marche arrière ni régénération, est piloté en PWM : un MOSFET associé à une diode pour la puissance, un AOP en comparateur pour le signal de commande, un NE555 qui fournit le signal triangle, un potentiomètre pour la consigne de vitesse et un régulateur qui adapte les 24 V des batteries à la partie commande. Chaque élément a été étudié séparément, puis assemblé, avec des protocoles de test.', images: ['carte-de-commande.webp'] },
+        { title: 'Ce qui a coincé', body: 'Le condensateur C4, censé lisser le courant d’alimentation et préserver les batteries, n’a pas pu être adapté : il chauffait ou perturbait le signal PWM. Un transistor de remplacement, en apparence équivalent, déformait le PWM avec des états transitoires, probablement à cause de sa capacité de grille : retour au modèle initial, de capacité plus faible.', images: ['carte-de-puissance-vue-du-dessus-avec-les-condensa.webp', 'carte-de-puissance-vue-du-dessous.webp'] },
+        { title: 'Résultats', body: 'La carte a été conçue, mais la version finale n’a pas pu être imprimée.', images: [] },
       ],
       stats: [{ value: '24 V', label: 'deux batteries 12 V en série' }],
       lesson: null,
@@ -149,10 +164,15 @@ export default [
       { src: 'images/projets/nf-c-15-100/tableau-de-repartition.webp', alt: 'Tableau de répartition', caption: 'Tableau de répartition', kind: 'schema', w: 960, h: 649 },
     ],
     github: null,
+    skills: [
+      { name: 'Concevoir', text: 'Proposer des solutions techniques liées à l’analyse fonctionnelle' },
+      { name: 'Concevoir', text: 'Dérisquer les solutions techniques retenues (norme et notions de cours)' },
+    ],
     details: {
       story: [
-        { title: 'Ma démarche', body: 'Besoins définis selon la surface des pièces, répartition des appareils par disjoncteur (par exemple un circuit dédié de 32 A pour le four), choix des disjoncteurs (calibre et courbe), plans et nomenclature, puis vérification par rapport à la norme. Prix relevés sur les sites Legrand et RS.' },
-        { title: 'Livrables', body: 'Schéma du tableau, plans des prises, de l’éclairage et du chauffage, et nomenclature.' },
+        { title: 'Le point de départ', body: 'Concevoir l’installation électrique d’une maison conforme à la NF C 15-100, la norme qui garantit la sécurité des personnes et des biens. Données imposées : surfaces des pièces, équipements fixes (chauffe-eau, sèche-linge), puissance du chauffage installé et références des disjoncteurs de tête et divisionnaires.', images: [] },
+        { title: 'Ma démarche', body: 'D’abord les besoins des occupants, selon les exigences de la norme liées à la taille des pièces. Ensuite, la répartition des appareils par circuit et le choix de chaque disjoncteur, calibre et courbe : par exemple un circuit dédié de 32 A pour le four. Les plans ne viennent qu’après.', images: ['tableau-de-repartition.webp'] },
+        { title: 'Livrables', body: 'Le schéma du tableau de répartition, un plan des prises et de l’éclairage, un plan prises, éclairage et chauffage, et une nomenclature en deux parties, chiffrée avec les prix Legrand et RS.', images: ['prises-et-eclairage.webp', 'prises-eclairage-et-chauffage.webp', 'nomenclature-1-2.webp', 'nomenclature-2-2.webp'] },
       ],
       stats: [{ value: '5 163,40 €', label: 'de budget matériel estimé' }],
       lesson: null,
@@ -167,14 +187,18 @@ export default [
     context: 'Projet de cours · BUT 2 · 2025-2026',
     team: null,
     tags: ['Elec Calc', 'NF C 15-100'],
-    image: { src: 'images/projets/installation-electrique/schema-rendu-avec-la-version-education-du-logiciel.webp', alt: 'Schéma rendu avec Elec Calc, version éducation', kind: 'schema', w: 594, h: 526 },
+    image: { src: 'images/projets/installation-electrique/schema-rendu-avec-la-version-education-du-logiciel.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (1/2)', kind: 'schema', w: 753, h: 424 },
     gallery: [
-      { src: 'images/projets/installation-electrique/schema-rendu-avec-la-version-education-du-logiciel.webp', alt: 'Schéma rendu avec Elec Calc, version éducation', caption: 'Schéma rendu avec Elec Calc, version éducation', kind: 'schema', w: 594, h: 526 },
+      { src: 'images/projets/installation-electrique/schema-rendu-avec-la-version-education-du-logiciel.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (1/2)', caption: 'Schéma rendu avec Elec Calc, version éducation (1/2)', kind: 'schema', w: 753, h: 424 },
     ],
     github: null,
+    skills: [
+      { name: 'Concevoir', text: 'Dérisquer les solutions techniques retenues' },
+    ],
     details: {
       story: [
-        { title: 'Ma démarche', body: 'Étude de l’installation, vérification des sections de conducteurs et des calibres de disjoncteurs selon la NF C 15-100, puis export du dossier technique et du schéma.' },
+        { title: 'Le point de départ', body: 'Prendre en main Elec Calc, un logiciel de conception d’installations électriques industrielles, en reprenant une installation existante et ses caractéristiques. Ce projet m’a aussi familiarisée avec la NF C 15-100.', images: [] },
+        { title: 'Ma démarche', body: 'Vérification de la section des conducteurs et du calibre des disjoncteurs selon la norme, puis export depuis le logiciel d’un dossier avec les éléments techniques et le schéma.', images: ['schema-rendu-avec-la-version-education-du-logiciel.webp'] },
       ],
       stats: [],
       lesson: null,
@@ -206,10 +230,15 @@ export default [
       { src: 'images/projets/cablage-tgbt/folio-14-nomenclature.webp', alt: 'Folio 14 : nomenclature du matériel', caption: 'Folio 14 : nomenclature du matériel', kind: 'schema', w: 1800, h: 1273 },
     ],
     github: null,
+    skills: [
+      { name: 'Concevoir', text: 'Mener une démarche de conception à partir d’un schéma de principe' },
+    ],
     details: {
       story: [
-        { title: 'Le système', body: 'Un automate au sous-sol, piloté par bus DALI et par signaux TOR 24 V DC. À l’étage : un couloir, un bureau et une salle de classe, avec détecteurs de présence, spots, prises et boutons-poussoirs.' },
-        { title: 'Ma démarche', body: 'Analyse des fiches techniques du client, schéma de principe, schéma de câblage sous SEE Electrical, repérage des signaux aux borniers, fabrication de connecteurs, câblage de la maquette et réalisation de l’armoire.' },
+        { title: 'Le système', body: 'Une maquette de bâtiment alimentée par des panneaux solaires. Au sous-sol, un automate gère les charges par un bus DALI et des signaux TOR 24 V DC. À l’étage : un couloir, un bureau et une salle de classe, avec éclairages, prises, détecteurs de présence et boutons-poussoirs. Objectif : réaliser l’armoire avec les fournitures du client, câbler l’étage et le relier à l’automate.', images: ['maquette-a-cabler.webp', 'salle-de-classe.webp', 'couloir-et-bureau.webp'] },
+        { title: 'Comprendre le système', body: 'Analyse des fiches techniques du client et de la répartition des capteurs, spots, prises et boutons dans chaque pièce, puis un schéma de principe pour comprendre le fonctionnement d’ensemble.', images: ['schema-de-principe.webp'] },
+        { title: 'Le schéma de câblage', body: 'Un schéma détaillé sous SEE Electrical : tableau de distribution, circuits de chaque pièce, alimentation des LED 24 V, répartiteur DALI, code couleurs et sections des câbles, et nomenclature du matériel.', images: ['folio-04-tableau-de-distribution.webp', 'folio-05-couloir.webp', 'folio-06-prises-bureau-salle-de-classe.webp', 'folio-07-alimentation-led-capteur.webp', 'folio-08-module-entree-capteur.webp', 'folio-09-repartiteur-dali.webp', 'folio-13-code-couleurs-cables.webp', 'folio-14-nomenclature.webp'] },
+        { title: 'Câbler la maquette', body: 'Repérage des signaux qui arrivent aux borniers depuis le sous-sol et l’étage, pour fabriquer des connecteurs compatibles, puis câblage de la maquette.', images: ['borniers-vers-les-etages-et-dispositif-du-sous-sol.webp'] },
       ],
       stats: [],
       lesson: null,
@@ -235,12 +264,17 @@ export default [
     ],
     video: { src: 'images/projets/console-retrogaming/video-de-demo.mp4', poster: 'images/projets/console-retrogaming/video-de-demo.webp', caption: 'Démo du jeu Space Rescue sur la console' },
     github: null,
+    skills: [
+      { name: 'Vérifier', text: 'Appliquer une procédure d’essai' },
+      { name: 'Vérifier', text: 'Identifier un dysfonctionnement et décrire ses effets' },
+      { name: 'Concevoir', text: 'Réaliser un prototype matériel et logiciel' },
+    ],
     details: {
       story: [
-        { title: 'Ma démarche', body: 'Analyse du cahier des charges, schéma structurel, routage du PCB, perçage, soudure, puis tests.' },
-        { title: 'Réparer la carte', body: 'Des pistes coupées ont été repérées au multimètre en mode continuité, puis réparées avec un fil étamé.' },
-        { title: 'Les jeux', body: 'Space Rescue, où il faut esquiver des astéroïdes ; Pong ; et Gunfight, un duel où il faut tirer plus vite que l’adversaire au signal sonore.' },
-        { title: 'Résultats', body: 'Une carte fonctionnelle et trois jeux développés.' },
+        { title: 'Ma démarche', body: 'Concevoir un prototype complet de console de jeu rétro, de la carte électronique aux jeux : analyse du cahier des charges, schéma structurel, routage (CAO), perçage, soudure, puis tests.', images: ['schema-structurel-1-2.webp', 'schema-structurel-2-2.webp'] },
+        { title: 'Réparer la carte', body: 'Le premier test vérifie la continuité des pistes au multimètre. Certaines étaient sectionnées, ce qu’un contrôle visuel ne permettait pas de voir : en mode continuité, l’absence de bip localise la coupure. Une piste coupée bloque les signaux : la console peut ne pas démarrer, ou certains boutons ne répondent plus. Chaque piste a été réparée en soudant un fil étamé, puis retestée. Le repérage au crayon fait pendant le diagnostic se voit sur la photo.', images: ['reparations-de-la-carte-entourees-en-rouge.webp'] },
+        { title: 'Les jeux', body: 'Une fois la carte fonctionnelle, nous avons programmé trois jeux en Python : Space Rescue, où il faut esquiver des astéroïdes ; Pong ; et Gunfight, un duel où il faut tirer plus vite que l’adversaire au signal sonore de la cloche.', images: ['video-de-demo.mp4', 'face-avant-de-la-carte.webp'] },
+        { title: 'Résultats', body: 'Un prototype qui répond au cahier des charges, avec trois jeux.', images: [] },
       ],
       stats: [{ value: '3', label: 'jeux programmés en Python' }],
       lesson: null,
@@ -262,11 +296,17 @@ export default [
       { src: 'images/projets/variateur-de-lumiere/le-prototype-existant-dont-nous-sommes-parti-compo.webp', alt: 'Le prototype de départ : un transistor (1) et deux circuits intégrés (2 et 3) qui amplifient le courant', caption: 'Le prototype de départ : un transistor (1) et deux circuits intégrés (2 et 3) qui amplifient le courant', kind: 'photo', w: 504, h: 357 },
     ],
     github: null,
+    skills: [
+      { name: 'Vérifier', text: 'Appliquer une procédure d’essai' },
+      { name: 'Concevoir', text: 'Produire l’analyse fonctionnelle d’un système simple' },
+      { name: 'Concevoir', text: 'Réaliser un prototype' },
+      { name: 'Concevoir', text: 'Rédiger un dossier de fabrication à partir d’un dossier de conception' },
+    ],
     details: {
       story: [
-        { title: 'Le point de départ', body: 'Reconstituer le schéma du variateur à partir de documents partiels : un transistor et deux circuits intégrés.' },
-        { title: 'Ma démarche', body: 'Conception de la version améliorée, réalisation d’un prototype et rédaction d’une procédure d’essai.' },
-        { title: 'Résultats', body: 'Un prototype testé et un dossier de fabrication complet : schéma structurel, LED de puissance, calculs de taille et de densité de carte, nomenclature, typon, plans d’implantation et de perçage, routage.' },
+        { title: 'Le point de départ', body: 'Étudier un variateur existant à partir de documents incomplets : identifier ses fonctions et ses composants, puis reconstituer le schéma de la carte. Il repose surtout sur un transistor et deux circuits intégrés, qui amplifient le courant.', images: ['le-prototype-existant-dont-nous-sommes-parti-compo.webp'] },
+        { title: 'Ma démarche', body: 'Conception d’une version plus performante, avec une régulation automatique de la lumière, puis réalisation d’un prototype et tests de conformité au cahier des charges.', images: ['la-face-du-dessus-du-prototype-avec-les-composants.webp', 'la-face-du-dessous-du-prototype-on-peut-y-voire-le.webp'] },
+        { title: 'Résultats', body: 'Un compte rendu, une procédure de test et un dossier de fabrication exploitable par un fabricant ou un autre technicien : schéma structurel commenté, LED témoin, calcul des dimensions et de la densité de la carte, nomenclature, typon, schéma d’implantation, plan de perçage et routage complet.', images: [] },
       ],
       stats: [],
       lesson: null,
@@ -291,11 +331,16 @@ export default [
       { src: 'images/projets/borne-de-recharge/schema-structurel-de-la-partie-commande-et-protect.webp', alt: 'Schéma structurel de la partie commande et protection', caption: 'Schéma structurel de la partie commande et protection', kind: 'schema', w: 1069, h: 612 },
     ],
     github: null,
+    skills: [
+      { name: 'Vérifier', text: 'Décrire les effets d’un dysfonctionnement' },
+      { name: 'Concevoir', text: 'Produire l’analyse fonctionnelle d’un système simple' },
+      { name: 'Concevoir', text: 'Réaliser un prototype' },
+    ],
     details: {
       story: [
-        { title: 'Ma démarche', body: 'Analyse fonctionnelle (partie commande et partie puissance), schémas d’alimentation et de puissance, schéma structurel sous Proteus, puis maquette sur plaque Labdec.' },
-        { title: 'Le fonctionnement', body: 'Un capteur mesure le courant, le signal est amplifié, puis un circuit détecte les surintensités et coupe la charge au-delà d’un seuil, avant la commande de charge.' },
-        { title: 'Résultats', body: 'Maquette réalisée ; les dysfonctionnements ont été identifiés puis corrigés.' },
+        { title: 'Ma démarche', body: 'Analyse du fonctionnement global de la borne, résumé dans un schéma fonctionnel qui distingue la partie commande (courants faibles) et la partie puissance (courants forts), avec leurs entrées, sorties et fonctions. Viennent ensuite les schémas électriques. Notre groupe s’est concentré sur la partie commande et protection.', images: ['schema-fonctionnel.webp', 'schema-electrique-de-la-partie-alimentation-couran.webp', 'schema-electrique-de-la-partie-puissance.webp'] },
+        { title: 'Le fonctionnement', body: 'Quatre étages : un capteur qui donne une tension proportionnelle au courant mesuré, une amplification qui en fait un signal exploitable, une détection de surintensité qui coupe la charge au-delà d’un seuil, et une commande de charge qui ne délivre le courant que si la commande est active et qu’il n’y a pas de surintensité.', images: ['schema-structurel-de-la-partie-commande-et-protect.webp'] },
+        { title: 'Résultats', body: 'Schéma structurel sous Proteus, puis maquette sur plaque Labdec. Les dysfonctionnements apparus pendant les tests ont été identifiés et corrigés.', images: ['maquette-de-la-partie-commande-et-protection.webp', 'maquette-de-la-partie-commande-et-protection-2.webp'] },
       ],
       stats: [],
       lesson: null,
@@ -306,22 +351,26 @@ export default [
     type: 'cours',
     level: 'BUT 1',
     title: 'Feux de route',
-    summary: 'Simulation de la gestion des feux d’un carrefour en T, programmée sous Codesys.',
+    summary: 'Programmation des feux d’un carrefour en T grâce à la méthode Grafcet.',
     context: 'Projet de cours · BUT 1 · 2024-2025',
     team: null,
-    tags: ['Codesys', 'Grafcet', 'Ladder', 'SCL', 'Python'],
+    tags: ['Grafcet', 'SCL', 'Arduino', 'Proteus'],
     image: { src: 'images/projets/feux-de-route/grafcet-du-carrefour.webp', alt: 'Grafcet du carrefour', kind: 'schema', w: 1128, h: 709 },
     gallery: [
       { src: 'images/projets/feux-de-route/disposition-des-elements-sur-la-maquette.webp', alt: 'Disposition des éléments sur la maquette', caption: 'Disposition des éléments sur la maquette', kind: 'schema', w: 445, h: 469 },
       { src: 'images/projets/feux-de-route/grafcet-du-carrefour.webp', alt: 'Grafcet du carrefour', caption: 'Grafcet du carrefour', kind: 'schema', w: 1128, h: 709 },
     ],
     github: null,
+    skills: [
+      { name: 'Vérifier', text: 'Identifier un dysfonctionnement et décrire ses effets' },
+      { name: 'Concevoir', text: 'Réaliser un prototype matériel et logiciel' },
+    ],
     details: {
       story: [
-        { title: 'Le fonctionnement', body: 'Feux de la route principale et de la route secondaire, avec des durées réglables (par défaut 5 s de vert, 1 s d’orange, 1 s de rouge). Des boutons simulent l’arrivée d’un piéton ou d’un véhicule.' },
-        { title: 'Trois modes', body: 'Jour ; nuit, avec le vert permanent sur la route principale ; automatique, qui bascule toutes les 20 s.' },
-        { title: 'Le menu technique', body: 'Il détecte un défaut sur un feu rouge : tous les feux clignotent alors à l’orange, et seul un technicien peut relancer le cycle.' },
-        { title: 'Ma démarche', body: 'Maquette sur circuit imprimé, simulation sous Codesys et programme complémentaire pour le menu technique.' },
+        { title: 'Le fonctionnement', body: 'Deux groupes de feux : ceux de l’axe principal, face à face, et ceux de la rue secondaire. Par défaut, 5 s de vert, 1 s d’orange et 1 s de rouge, durées modifiables dans un menu. Des boutons simulent un piéton qui demande à traverser ou un véhicule qui arrive sur la voie secondaire.', images: ['disposition-des-elements-sur-la-maquette.webp'] },
+        { title: 'Trois modes', body: 'Jour : cycle continu, sans tenir compte des boutons. Nuit : l’axe principal reste au vert, et un appui ou une détection déclenche un seul cycle. Automatique : alternance entre jour et nuit, sur un cycle simulé de 20 s.', images: [] },
+        { title: 'Le menu technique', body: 'Il affiche le mode et les durées choisies, et détecte une panne sur un feu rouge (simulée en déconnectant sa LED). Au démarrage ou en cas de panne, tous les feux clignotent à l’orange. Pour relancer le cycle, il faut parcourir tout le menu technique : seul un technicien de maintenance peut le faire.', images: ['grafcet-du-carrefour.webp'] },
+        { title: 'Ma démarche', body: 'Maquette sur circuit imprimé, programmation avec la méthode Grafcet, puis programme complémentaire pour le menu technique.', images: [] },
       ],
       stats: [
         { value: '3', label: 'modes : jour, nuit, automatique' },

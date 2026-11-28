@@ -33,7 +33,7 @@ export default {
   ],
 
   // Phrases d'introduction des pages (null pour les masquer)
-  projectsIntro: 'Les projets que j’ai réalisés à l’IUT de Rennes, du prototype électronique à l’installation électrique.',
+  projectsIntro: 'Les projets que j’ai réalisés à l’IUT de Rennes, du prototype électronique au schéma électrique.',
   parcoursIntro: 'Mon BUT GEII à l’IUT de Rennes, en alternance chez Enedis.',
 
   email: 'manon.juignet@icloud.com',

@@ -14,6 +14,14 @@ defineEmits(['open'])
 
 const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
 const isWide = (img) => img.kind === 'schema' && img.w / img.h >= 1.4
+const full = (m) => m.type === 'video' || isWide(m.image)
+// Pleine largeur : image seule, schéma large, ou dernière image restée seule
+// sur sa ligne (nombre impair d'images en demi-largeur).
+function spansFull(media, m) {
+  if (media.length === 1 || full(m)) return true
+  const halves = media.filter((x) => !full(x))
+  return halves.length % 2 === 1 && halves[halves.length - 1] === m
+}
 </script>
 
 <template>
@@ -63,7 +71,7 @@ const isWide = (img) => img.kind === 'schema' && img.w / img.h >= 1.4
               </video>
               <figcaption v-if="m.video.caption" class="px-1.5 pb-1 pt-2 text-sm text-muted">{{ m.video.caption }}</figcaption>
             </figure>
-            <div v-else :class="item.media.length === 1 || isWide(m.image) ? 'sm:col-span-2' : ''">
+            <div v-else :class="spansFull(item.media, m) ? 'sm:col-span-2' : ''">
               <MediaFigure :image="m.image" @open="$emit('open', $event)" />
             </div>
           </template>
