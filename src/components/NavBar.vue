@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { site } from '../content'
 import { useContact } from '../composables/useContact'
+import AppIcon from './AppIcon.vue'
 
 const route = useRoute()
 const { openContact } = useContact()
@@ -20,6 +21,7 @@ const links = [
   { to: '/', label: 'Accueil', mobile: false },
   { to: '/projets', label: 'Projets', mobile: true },
   { to: '/parcours', label: 'Parcours', mobile: true },
+  { to: '/competences', label: 'Compétences', mobile: true },
 ]
 
 const isActive = (to) =>
@@ -35,7 +37,7 @@ const isActive = (to) =>
       >
         <span
           aria-hidden="true"
-          class="grid h-9 w-9 place-items-center rounded-full bg-primary font-sans text-sm font-bold text-on-primary"
+          class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary sm:h-9 sm:w-9 font-sans text-sm font-bold text-on-primary"
         >
           {{ initials }}
         </span>
@@ -43,11 +45,11 @@ const isActive = (to) =>
         <span class="sr-only md:hidden">{{ site.name }}, accueil</span>
       </RouterLink>
 
-      <ul class="flex items-center gap-0.5 text-sm sm:gap-1 sm:text-base">
+      <ul class="flex items-center text-[0.8rem] min-[400px]:text-sm sm:gap-1 sm:text-base">
         <li v-for="link in links" :key="link.to" :class="link.mobile ? '' : 'hidden sm:block'">
           <RouterLink
             :to="link.to"
-            class="rounded-full px-2.5 py-1.5 font-bold no-underline transition-colors sm:px-3"
+            class="rounded-full px-1.5 py-1.5 font-bold no-underline transition-colors min-[400px]:px-2.5 sm:px-3"
             :class="isActive(link.to) ? 'bg-blush/45 text-title' : 'text-ink hover:bg-blush/25'"
             :aria-current="route.path === link.to ? 'page' : undefined"
           >
@@ -55,8 +57,9 @@ const isActive = (to) =>
           </RouterLink>
         </li>
         <li class="ml-1">
-          <button type="button" class="btn btn-primary px-4 py-1.5 text-sm sm:text-base" @click="openContact">
-            Contact
+          <button type="button" class="btn btn-primary px-2.5 py-1.5 min-[360px]:px-3 text-[0.8rem] min-[400px]:px-4 min-[400px]:text-sm sm:text-base" @click="openContact">
+            <AppIcon name="mail" class="min-[360px]:hidden" />
+            <span class="max-[359px]:sr-only">Contact</span>
           </button>
         </li>
       </ul>

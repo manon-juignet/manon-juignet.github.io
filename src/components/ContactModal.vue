@@ -39,7 +39,7 @@ async function copyEmail() {
 const links = computed(() => [
   { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin', url: site.linkedin },
   { key: 'github', label: 'GitHub', icon: 'code', url: site.github },
-])
+].filter((l) => l.url && !isPlaceholder(l.url)))
 </script>
 
 <template>
@@ -86,12 +86,11 @@ const links = computed(() => [
           <span class="grid h-10 w-10 place-items-center rounded-full bg-blush/45 text-pro-ink"><AppIcon :name="l.icon" /></span>
           <div class="min-w-0 flex-1">
             <p class="text-sm text-muted">{{ l.label }}</p>
-            <a v-if="l.url" :href="l.url" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold">
+            <a :href="l.url" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold">
               Voir le profil {{ l.label }}
               <AppIcon name="external" />
               <span class="sr-only">(nouvel onglet)</span>
             </a>
-            <p v-else class="font-bold text-muted">[Lien {{ l.label }} à ajouter]</p>
           </div>
         </li>
       </ul>

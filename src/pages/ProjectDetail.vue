@@ -1,11 +1,13 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { findProject, neighbours } from '../content'
+import { findProject, findCompetence, neighbours } from '../content'
+import { asset } from '../utils/typo'
 import TypeBadge from '../components/TypeBadge.vue'
 import MediaFrame from '../components/MediaFrame.vue'
-import StoryCards from '../components/StoryCards.vue'
+import StoryBlocks from '../components/StoryBlocks.vue'
 import ProjectGallery from '../components/ProjectGallery.vue'
+import ImageLightbox from '../components/ImageLightbox.vue'
 import AppIcon from '../components/AppIcon.vue'
 import NotFound from './NotFound.vue'
 
@@ -13,8 +15,50 @@ const route = useRoute()
 const project = computed(() => findProject(route.params.slug))
 const nav = computed(() => neighbours(route.params.slug))
 const details = computed(() => project.value?.details ?? {})
-const gallery = ref(null)
-const hasGallery = computed(() => project.value?.gallery?.length || project.value?.video?.src)
+
+// Nom de fichier d'un chemin : 'images/projets/x/photo.webp' → 'photo.webp'
+const fileName = (src) => src?.split('/').pop()
+
+// Blocs « En détail » avec leurs images (champ images : noms de fichiers)
+const story = computed(() => {
+  const p = project.value
+  if (!p) return []
+  const gallery = p.gallery ?? []
+  return (details.value.story ?? []).map((item) => ({
+    ...item,
+    media: (item.images ?? [])
+      .map((name) => {
+        if (p.video?.src && fileName(p.video.src) === name) return { type: 'video', video: p.video }
+        const image = gallery.find((g) => fileName(g.src) === name)
+        return image ? { type: 'image', image } : null
+      })
+      .filter(Boolean),
+  }))
+})
+
+const used = computed(() => new Set(story.value.flatMap((it) => it.media.map((m) => (m.type === 'video' ? m.video.src : m.image.src)))))
+// Galerie du bas : seulement les images non utilisées dans les blocs
+const leftover = computed(() => (project.value?.gallery ?? []).filter((g) => !used.value.has(g.src)))
+const leftoverVideo = computed(() => (project.value?.video?.src && !used.value.has(project.value.video.src) ? project.value.video : null))
+
+// Toutes les images de la page, dans l'ordre de lecture, pour l'agrandissement
+const allImages = computed(() => {
+  const list = [...story.value.flatMap((it) => it.media.filter((m) => m.type === 'image').map((m) => m.image)), ...leftover.value]
+  const cover = project.value?.image
+  if (cover?.src && !list.some((g) => g.src === cover.src)) list.unshift(cover)
+  return list
+})
+const open = ref(null)
+const openAt = (src) => {
+  const i = allImages.value.findIndex((g) => g.src === src)
+  open.value = i >= 0 ? i : null
+}
+watch(() => route.params.slug, () => (open.value = null))
+
+// Compétences mobilisées, avec le lien vers leur section
+const skills = computed(() =>
+  (project.value?.skills ?? []).map((s) => ({ ...s, competence: findCompetence(s.name) })),
+)
 </script>
 
 <template>
@@ -51,14 +95,14 @@ const hasGallery = computed(() => project.value?.gallery?.length || project.valu
       </div>
     </header>
 
-    <!-- Image principale : un clic l'agrandit dans la galerie -->
+    <!-- Image principale : un clic l'agrandit -->
     <div class="container-site mt-10">
       <div class="aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-surface p-3">
         <button
-          v-if="project.image?.src && project.gallery?.length"
+          v-if="project.image?.src"
           type="button"
-          class="block h-full w-full overflow-hidden rounded-2xl"
-          @click="gallery?.openAt(project.image.src)"
+          class="block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl"
+          @click="openAt(project.image.src)"
         >
           <MediaFrame :image="project.image" eager contain />
           <span class="sr-only">Agrandir l’image</span>
@@ -69,16 +113,11 @@ const hasGallery = computed(() => project.value?.gallery?.length || project.valu
       </div>
     </div>
 
-    <!-- Galerie : vidéo, photos puis schémas -->
-    <section v-if="hasGallery" class="container-site mt-6" aria-label="Galerie">
-      <ProjectGallery ref="gallery" :images="project.gallery ?? []" :video="project.video" />
-    </section>
-
-    <!-- En détail -->
-    <section v-if="details.story?.length" class="container-site mt-16" aria-labelledby="detail-titre">
+    <!-- En détail : chaque paragraphe avec ses images -->
+    <section v-if="story.length" class="container-site mt-16" aria-labelledby="detail-titre">
       <p class="eyebrow">Le projet</p>
       <h2 id="detail-titre" class="mb-6 mt-1 text-3xl font-semibold">En détail</h2>
-      <StoryCards :items="details.story" />
+      <StoryBlocks :items="story" @open="openAt" />
     </section>
 
     <!-- Gros chiffres -->
@@ -98,6 +137,50 @@ const hasGallery = computed(() => project.value?.gallery?.length || project.valu
         <h2 class="eyebrow relative font-sans text-on-wine">Ce que j’en retiens</h2>
         <p class="relative mt-3 max-w-3xl font-display text-2xl leading-snug text-on-wine">{{ details.lesson }}</p>
       </div>
+    </section>
+
+    <!-- Galerie : images restantes (masquée si tout est dans les blocs) -->
+    <section v-if="leftover.length || leftoverVideo" class="container-site mt-16" aria-labelledby="galerie-titre">
+      <h2 id="galerie-titre" class="mb-6 text-2xl font-semibold sm:text-3xl">{{ story.some((it) => it.media.length) ? 'Autres images' : 'Galerie' }}</h2>
+      <figure v-if="leftoverVideo" class="card mb-4 overflow-hidden p-2">
+        <video
+          :src="asset(leftoverVideo.src)"
+          :poster="leftoverVideo.poster ? asset(leftoverVideo.poster) : undefined"
+          controls
+          preload="none"
+          playsinline
+          class="aspect-video w-full rounded-2xl bg-title"
+        >
+          Votre navigateur ne peut pas lire cette vidéo.
+        </video>
+        <figcaption v-if="leftoverVideo.caption" class="px-2 pb-1 pt-2 text-sm text-muted">{{ leftoverVideo.caption }}</figcaption>
+      </figure>
+      <ProjectGallery :images="leftover" @open="openAt" />
+    </section>
+
+    <!-- Compétences mobilisées -->
+    <section v-if="skills.length" class="container-site mt-16" aria-labelledby="skills-titre">
+      <h2 id="skills-titre" class="mb-6 text-2xl font-semibold sm:text-3xl">Compétences mobilisées</h2>
+      <ul class="grid gap-4 sm:grid-cols-2">
+        <li v-for="s in skills" :key="s.name + s.text">
+          <RouterLink
+            :to="s.competence ? { path: '/competences', hash: `#${s.competence.id}` } : '/competences'"
+            class="card group flex h-full items-start gap-4 p-5 no-underline hover:border-primary"
+          >
+            <span
+              v-if="s.competence"
+              class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-pro font-display text-sm font-semibold text-pro-ink"
+              aria-hidden="true"
+              >{{ s.competence.code }}</span
+            >
+            <span class="flex-1">
+              <span class="block font-display text-lg font-semibold text-title group-hover:text-primary">{{ s.name }}</span>
+              <span class="mt-0.5 block text-ink">{{ s.text }}</span>
+            </span>
+            <AppIcon name="arrow-right" class="mt-1 text-link transition-transform group-hover:translate-x-1" />
+          </RouterLink>
+        </li>
+      </ul>
     </section>
 
     <!-- Précédent / suivant -->
@@ -124,6 +207,7 @@ const hasGallery = computed(() => project.value?.gallery?.length || project.valu
         <span class="font-display text-lg font-semibold text-title group-hover:text-primary">{{ nav.next.title }}</span>
       </RouterLink>
     </nav>
+    <ImageLightbox v-model:index="open" :images="allImages" />
   </article>
 
   <NotFound v-else />
