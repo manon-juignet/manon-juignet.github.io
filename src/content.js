@@ -4,12 +4,13 @@ import { frDeep } from './utils/typo'
 import siteData from './data/site'
 import projectsData from './data/projects'
 import * as parcoursData from './data/parcours'
+import competencesData from './data/competences'
 
 export const site = frDeep(siteData)
 export const projects = frDeep(projectsData)
 export const timeline = frDeep(parcoursData.timeline ?? [])
 export const alternance = frDeep(parcoursData.alternance ?? null)
-export const competences = frDeep(parcoursData.competences ?? [])
+export const competences = frDeep(competencesData ?? [])
 export const tools = frDeep(parcoursData.tools ?? [])
 
 export const featuredProjects = projects
@@ -26,4 +27,20 @@ export function neighbours(slug) {
     previous: i > 0 ? projects[i - 1] : null,
     next: i >= 0 && i < projects.length - 1 ? projects[i + 1] : null,
   }
+}
+
+/** Compétence par son nom (« Concevoir ») ou son id (« concevoir »). */
+export function findCompetence(nameOrId) {
+  const k = String(nameOrId).toLowerCase()
+  return competences.find((c) => c.id === k || c.name.toLowerCase() === k)
+}
+
+/** Image de galerie (avec légende, kind, w, h) à partir de son chemin. */
+export function findImage(src) {
+  for (const p of projects) {
+    const img = (p.gallery ?? []).find((g) => g.src === src)
+    if (img) return img
+    if (p.image?.src === src) return p.image
+  }
+  return { src, alt: '', kind: 'photo' }
 }

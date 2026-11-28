@@ -14,7 +14,7 @@
 //  ALTERNANCE : le bloc détaillé « Alternance chez Enedis ».
 //  missions = une carte par mission (titre + texte).
 //
-//  COMPÉTENCES : les 4 compétences du BUT GEII, une carte chacune.
+//  COMPÉTENCES : elles sont dans src/data/competences.js.
 //  OUTILS : des groupes avec un titre et une liste d'outils.
 //  Ajoute ou supprime des lignes librement, entre guillemets et
 //  séparées par des virgules.
@@ -25,8 +25,8 @@ export const timeline = [
     kind: 'experience',
     period: 'Sept. 2025 – août 2027',
     title: 'Alternance chez Enedis',
-    place: 'Agence d’Interventions Spécialisées (AIS)',
-    description: 'Technicienne, Agence d’Interventions Spécialisées',
+    place: null,
+    description: 'Technicienne',
     points: [],
   },
   {
@@ -35,7 +35,7 @@ export const timeline = [
     title: 'BUT Génie Électrique et Informatique Industrielle (GEII)',
     place: 'IUT de Rennes',
     description: null,
-    points: ['BUT 1 : 2024-2025', 'BUT 2 : 2025-2026', 'BUT 3 : 2026-2027, parcours Électricité et maîtrise de l’énergie (EME)'],
+    points: ['BUT 1 : 2024-2025', 'BUT 2 : 2025-2026, parcours Électricité et maîtrise de l’énergie (EME)', 'BUT 3 : 2026-2027, parcours EME'],
   },
   {
     kind: 'formation',
@@ -49,8 +49,8 @@ export const timeline = [
 
 export const alternance = {
   title: 'Alternance chez Enedis',
-  place: 'Agence d’Interventions Spécialisées',
-  intro: 'Mes missions, réalisées en binôme.',
+  place: null,
+  intro: 'Mes missions à l’AIS.',
   // Vidéo de présentation (null pour la masquer). Le MP4 et son image
   // d’aperçu sont dans public/videos/.
   video: { src: 'videos/alternance.mp4', poster: 'videos/alternance.webp', title: 'Mon alternance en 3 minutes' },
@@ -78,38 +78,11 @@ export const alternance = {
   ],
 }
 
-export const competences = [
-  {
-    name: 'Concevoir',
-    title: 'Concevoir la partie GEII d’un système industriel',
-    level: 'BUT 1 + BUT 2',
-    items: ['Analyse fonctionnelle', 'Prototype matériel et logiciel', 'Dossier de fabrication', 'Propositions de solutions techniques', 'Dérisquage des solutions (normes)'],
-  },
-  {
-    name: 'Vérifier',
-    title: 'Vérifier la partie GEII d’un système industriel',
-    level: 'BUT 1 + BUT 2',
-    items: ['Procédures d’essai', 'Identification et description de dysfonctionnements', 'Choix des tests et des mesures', 'Certification d’équipements (protections HTA)'],
-  },
-  {
-    name: 'Maintenir',
-    title: 'Maintenir la partie GEII d’un système industriel',
-    level: 'BUT 2',
-    items: ['Inspection selon une procédure', 'Maintenance préventive', 'Diagnostic', 'Recherche de cause racine'],
-  },
-  {
-    name: 'Installer',
-    title: 'Installer la partie GEII d’un système industriel',
-    level: 'BUT 2',
-    items: ['Procédure d’installation', 'Mise en service', 'Analyse de risques', 'Compte rendu'],
-  },
-]
-
 export const tools = [
-  { title: 'Programmation et automatisme', items: ['Python', 'Codesys', 'Ladder', 'Grafcet', 'SCL'] },
+  { title: 'Programmation et automatisme', items: ['Python', 'Ladder', 'Grafcet', 'SCL'] },
   { title: 'Schémas et CAO', items: ['QElectroTech', 'SEE Electrical', 'Elec Calc', 'Proteus'] },
-  { title: 'Électronique', items: ['Conception et routage de PCB', 'Soudure', 'NE555', 'AOP', 'MOSFET', 'Capteur à effet Hall', 'Plaque Labdec'] },
-  { title: 'Terrain', items: ['Vérificateur de branchement', 'Kit d’injection', 'Bus DALI'] },
-  { title: 'Normes', items: ['NF C 15-100'] },
+  { title: 'Électronique', items: ['Conception et routage de PCB', 'Soudure', 'AOP', 'MOSFET'] },
+  { title: 'Terrain', items: ['Vérification de protections clients', 'Mise en service comptage', 'Contrôle d’armoires de comptage'] },
+  { title: 'Normes', items: ['NF C 15-100', 'NF C 13-100'] },
   { title: 'Langues', items: ['Anglais B1 (TOEIC prévu cette année)'] },
 ]

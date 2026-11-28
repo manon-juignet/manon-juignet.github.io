@@ -53,10 +53,10 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
     </ol>
 
     <!-- Alternance : missions -->
-    <section v-if="alternance?.missions?.length" class="mt-20" aria-labelledby="alternance-titre">
-      <p class="eyebrow">{{ alternance.place }}</p>
+    <section v-if="alternance?.missions?.length" id="alternance" class="mt-20 scroll-mt-24" aria-labelledby="alternance-titre">
+      <p v-if="alternance.intro" class="eyebrow">{{ alternance.intro }}</p>
       <h2 id="alternance-titre" class="mt-1 text-3xl font-semibold sm:text-4xl">{{ alternance.title }}</h2>
-      <p v-if="alternance.intro" class="mt-3 text-lg">{{ alternance.intro }}</p>
+      <p v-if="alternance.place" class="mt-3 text-lg">{{ alternance.place }}</p>
 
       <figure v-if="alternance.video?.src" class="mt-6 max-w-3xl overflow-hidden rounded-3xl border border-line bg-surface p-3">
         <video
@@ -85,31 +85,15 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
       </ul>
     </section>
 
-    <!-- Compétences du BUT -->
-    <section v-if="competences.length" class="mt-20" aria-labelledby="competences-titre">
-      <p class="eyebrow">Compétences</p>
-      <h2 id="competences-titre" class="mt-1 text-3xl font-semibold sm:text-4xl">Les 4 compétences du BUT GEII</h2>
-
-      <div class="mt-6 grid gap-5 sm:grid-cols-2">
-        <article v-for="(c, i) in competences" :key="c.name" class="card relative overflow-hidden p-6">
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full"
-            :class="accents[i % accents.length]"
-          ></div>
-          <div class="relative flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="text-2xl font-semibold">{{ c.name }}</h3>
-            <span class="rounded-full bg-cours px-3 py-0.5 text-xs font-bold text-cours-ink">{{ c.level }}</span>
-          </div>
-          <p class="relative mt-1 text-muted">{{ c.title }}</p>
-          <ul class="relative mt-4 space-y-1.5">
-            <li v-for="it in c.items" :key="it" class="flex gap-2">
-              <AppIcon name="check" class="mt-1 text-tag-ink" />
-              <span>{{ it }}</span>
-            </li>
-          </ul>
-        </article>
-      </div>
+    <!-- Lien vers la page Compétences -->
+    <section v-if="competences.length" class="mt-20" aria-label="Compétences">
+      <RouterLink
+        to="/competences"
+        class="card group flex items-center justify-between gap-4 border-pro bg-pro p-6 no-underline hover:border-primary md:p-8"
+      >
+        <span class="font-display text-2xl font-semibold text-title group-hover:text-primary">Mes compétences du BUT GEII, avec mes preuves</span>
+        <AppIcon name="arrow-right" class="shrink-0 text-2xl text-link transition-transform group-hover:translate-x-1" />
+      </RouterLink>
     </section>
 
     <!-- Outils -->

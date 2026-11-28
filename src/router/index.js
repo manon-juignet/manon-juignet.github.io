@@ -24,6 +24,12 @@ const routes = [
     meta: { title: 'Parcours' },
   },
   {
+    path: '/competences',
+    name: 'competences',
+    component: () => import('../pages/Competences.vue'),
+    meta: { title: 'Compétences' },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('../pages/NotFound.vue'),
@@ -36,7 +42,20 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition
-    return { top: 0, behavior: prefersReducedMotion() ? 'auto' : 'instant' }
+    const behavior = prefersReducedMotion() ? 'auto' : 'instant'
+    // Ancre (#/competences#concevoir) : la page est chargée à la demande,
+    // on attend qu'elle soit affichée avant de faire défiler.
+    if (to.hash) {
+      return new Promise((resolve) => {
+        const tryScroll = (n) => {
+          if (document.querySelector(to.hash)) return resolve({ el: to.hash, top: 80, behavior })
+          if (n > 0) return setTimeout(() => tryScroll(n - 1), 50)
+          resolve({ top: 0, behavior })
+        }
+        tryScroll(20)
+      })
+    }
+    return { top: 0, behavior }
   },
 })
 
