@@ -187,9 +187,10 @@ export default [
     context: 'Projet de cours · BUT 2 · 2025-2026',
     team: null,
     tags: ['Elec Calc', 'NF C 15-100'],
-    image: { src: 'images/projets/installation-electrique/schema-rendu-avec-la-version-education-du-logiciel.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (1/2)', kind: 'schema', w: 753, h: 424 },
+    image: { src: 'images/projets/installation-electrique/schema-elec-calc-1-2.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (1/2)', kind: 'schema', w: 753, h: 424 },
     gallery: [
-      { src: 'images/projets/installation-electrique/schema-rendu-avec-la-version-education-du-logiciel.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (1/2)', caption: 'Schéma rendu avec Elec Calc, version éducation (1/2)', kind: 'schema', w: 753, h: 424 },
+      { src: 'images/projets/installation-electrique/schema-elec-calc-1-2.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (1/2)', caption: 'Schéma rendu avec Elec Calc, version éducation (1/2)', kind: 'schema', w: 753, h: 424 },
+      { src: 'images/projets/installation-electrique/schema-elec-calc-2-2.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (2/2)', caption: 'Schéma rendu avec Elec Calc, version éducation (2/2)', kind: 'schema', w: 594, h: 526 },
     ],
     github: null,
     skills: [
@@ -198,7 +199,7 @@ export default [
     details: {
       story: [
         { title: 'Le point de départ', body: 'Prendre en main Elec Calc, un logiciel de conception d’installations électriques industrielles, en reprenant une installation existante et ses caractéristiques. Ce projet m’a aussi familiarisée avec la NF C 15-100.', images: [] },
-        { title: 'Ma démarche', body: 'Vérification de la section des conducteurs et du calibre des disjoncteurs selon la norme, puis export depuis le logiciel d’un dossier avec les éléments techniques et le schéma.', images: ['schema-rendu-avec-la-version-education-du-logiciel.webp'] },
+        { title: 'Ma démarche', body: 'Vérification de la section des conducteurs et du calibre des disjoncteurs selon la norme, puis export depuis le logiciel d’un dossier avec les éléments techniques et le schéma.', images: ['schema-elec-calc-1-2.webp', 'schema-elec-calc-2-2.webp'] },
       ],
       stats: [],
       lesson: null,
