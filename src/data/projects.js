@@ -119,7 +119,7 @@ export default [
     summary: 'Remplacer la commande « tout ou rien » d’une trottinette par une commande de vitesse variable.',
     context: 'Projet de cours · BUT 2 · 2025-2026',
     team: null,
-    tags: ['PWM', 'NE555', 'MOSFET', 'Électronique de puissance'],
+    tags: ['PWM', 'Variateur', 'MOSFET', 'Électronique de puissance'],
     image: { src: 'images/projets/trottinette-electrique/carte-de-commande.webp', alt: 'Carte de commande', kind: 'photo', w: 664, h: 370 },
     gallery: [
       { src: 'images/projets/trottinette-electrique/carte-de-commande.webp', alt: 'Carte de commande', caption: 'Carte de commande', kind: 'photo', w: 664, h: 370 },

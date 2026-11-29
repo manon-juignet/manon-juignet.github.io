@@ -26,7 +26,7 @@ export const timeline = [
     period: 'Sept. 2025 – août 2027',
     title: 'Alternance chez Enedis',
     place: null,
-    description: 'Technicienne',
+    description: 'Technicienne à l’Agence d’Interventions Spécialisées',
     points: [],
   },
   {
@@ -35,7 +35,7 @@ export const timeline = [
     title: 'BUT Génie Électrique et Informatique Industrielle (GEII)',
     place: 'IUT de Rennes',
     description: null,
-    points: ['BUT 1 : 2024-2025', 'BUT 2 : 2025-2026, parcours Électricité et maîtrise de l’énergie (EME)', 'BUT 3 : 2026-2027, parcours EME'],
+    points: ['BUT 1 : 2024-2025', 'BUT 2 : 2025-2026, parcours Électricité et maîtrise de l’énergie (EME)', 'BUT 3 : 2026-2027, parcours Électricité et maîtrise de l’énergie (EME)'],
   },
   {
     kind: 'formation',
@@ -48,7 +48,7 @@ export const timeline = [
 ]
 
 export const alternance = {
-  title: 'Alternance chez Enedis',
+  title: 'Mon alternance chez Enedis',
   place: null,
   intro: 'Mes missions à l’AIS.',
   // Vidéo de présentation (null pour la masquer). Le MP4 et son image
@@ -83,6 +83,6 @@ export const tools = [
   { title: 'Schémas et CAO', items: ['QElectroTech', 'SEE Electrical', 'Elec Calc', 'Proteus'] },
   { title: 'Électronique', items: ['Conception et routage de PCB', 'Soudure', 'AOP', 'MOSFET'] },
   { title: 'Terrain', items: ['Vérification de protections clients', 'Mise en service comptage', 'Contrôle d’armoires de comptage'] },
-  { title: 'Normes', items: ['NF C 15-100', 'NF C 13-100'] },
+  { title: 'Normes', items: ['NF C 15-100', 'NF C 13-100', 'NF C 15-400'] },
   { title: 'Langues', items: ['Anglais B1 (TOEIC prévu cette année)'] },
 ]

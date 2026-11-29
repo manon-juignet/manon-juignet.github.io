@@ -13,6 +13,7 @@ const year = new Date().getFullYear()
       <ul class="flex flex-wrap items-center gap-x-5 gap-y-2">
         <li><RouterLink to="/projets">Projets</RouterLink></li>
         <li><RouterLink to="/parcours">Parcours</RouterLink></li>
+        <li><RouterLink to="/competences">Compétences</RouterLink></li>
         <li>
           <button type="button" class="link-like underline underline-offset-[3px] hover:decoration-2" @click="openContact">
             Contact
