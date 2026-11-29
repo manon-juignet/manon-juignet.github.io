@@ -54,8 +54,8 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
 
     <!-- Alternance : missions -->
     <section v-if="alternance?.missions?.length" id="alternance" class="mt-20 scroll-mt-24" aria-labelledby="alternance-titre">
-      <p v-if="alternance.intro" class="eyebrow">{{ alternance.intro }}</p>
-      <h2 id="alternance-titre" class="mt-1 text-3xl font-semibold sm:text-4xl">{{ alternance.title }}</h2>
+      <h2 id="alternance-titre" class="text-3xl font-semibold sm:text-4xl">{{ alternance.title }}</h2>
+      <p v-if="alternance.intro" class="eyebrow mt-2">{{ alternance.intro }}</p>
       <p v-if="alternance.place" class="mt-3 text-lg">{{ alternance.place }}</p>
 
       <figure v-if="alternance.video?.src" class="mt-6 max-w-3xl overflow-hidden rounded-3xl border border-line bg-surface p-3">

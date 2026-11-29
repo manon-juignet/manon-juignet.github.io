@@ -28,7 +28,7 @@ export default {
   highlights: [
     { label: 'Formation', value: 'BUT Génie Électrique et Informatique Industrielle, parcours Électricité et maîtrise de l’énergie (EME), IUT de Rennes' },
     { label: 'Alternance', value: 'Enedis' },
-    { label: 'Recherche', value: 'Alternance en école d’ingénieurs (3 ans) dès septembre 2027' },
+    { label: 'Recherche', value: 'Alternance et école d’ingénieurs dès septembre 2027' },
     { label: 'Domaines', value: 'Réseaux électriques, électrotechnique, énergie' },
   ],
 
