@@ -29,21 +29,25 @@ const story = computed(() => {
     media: (item.images ?? [])
       .map((name) => {
         if (p.video?.src && fileName(p.video.src) === name) return { type: 'video', video: p.video }
-        const image = gallery.find((g) => fileName(g.src) === name)
+        const image = gallery.find((g) => fileName(g.src ?? g.name) === name)
         return image ? { type: 'image', image } : null
       })
       .filter(Boolean),
   }))
 })
 
-const used = computed(() => new Set(story.value.flatMap((it) => it.media.map((m) => (m.type === 'video' ? m.video.src : m.image.src)))))
+const key = (m) => (m.type === 'video' ? m.video.src : m.image.src ?? m.image.name)
+const used = computed(() => new Set(story.value.flatMap((it) => it.media.map(key))))
 // Galerie du bas : seulement les images non utilisées dans les blocs
-const leftover = computed(() => (project.value?.gallery ?? []).filter((g) => !used.value.has(g.src)))
+const leftover = computed(() => (project.value?.gallery ?? []).filter((g) => !used.value.has(g.src ?? g.name)))
 const leftoverVideo = computed(() => (project.value?.video?.src && !used.value.has(project.value.video.src) ? project.value.video : null))
 
 // Toutes les images de la page, dans l'ordre de lecture, pour l'agrandissement
 const allImages = computed(() => {
-  const list = [...story.value.flatMap((it) => it.media.filter((m) => m.type === 'image').map((m) => m.image)), ...leftover.value]
+  // Les cadres « image à venir » (placeholder) ne sont pas agrandissables
+  const list = [...story.value.flatMap((it) => it.media.filter((m) => m.type === 'image').map((m) => m.image)), ...leftover.value].filter(
+    (g) => !g.placeholder,
+  )
   const cover = project.value?.image
   if (cover?.src && !list.some((g) => g.src === cover.src)) list.unshift(cover)
   return list
@@ -71,11 +75,6 @@ const skills = computed(() =>
 
       <div class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
         <TypeBadge :type="project.type" />
-        <span
-          v-if="project.upcoming"
-          class="inline-flex items-center rounded-full border border-line px-3 py-0.5 text-xs font-bold text-title"
-          >À venir</span
-        >
         <span>{{ project.context }}</span>
       </div>
       <h1 class="mt-3 max-w-3xl text-4xl font-semibold sm:text-5xl">{{ project.title }}</h1>
