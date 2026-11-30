@@ -1,5 +1,6 @@
 <script setup>
 // « En détail » : un bloc par paragraphe, numéroté, avec ses images.
+// Texte : body, puis list (liste à puces) et after (paragraphe), facultatifs.
 // Ordinateur : texte et images côte à côte, en alternant gauche / droite.
 // Téléphone : images sous le texte.
 // Plus de 3 images (ex. folios) : grille compacte de vignettes sous le texte.
@@ -55,7 +56,15 @@ function spansFull(media, m) {
             {{ String(i + 1).padStart(2, '0') }}
           </span>
           <h3 class="relative mt-4 text-xl font-semibold">{{ item.title }}</h3>
-          <p class="text-justify-md relative mt-2">{{ item.body }}</p>
+          <p v-if="item.body" class="text-justify-md relative mt-2">{{ item.body }}</p>
+          <!-- Liste à puces facultative : alignée à gauche, jamais justifiée -->
+          <ul v-if="item.list?.length" class="relative mt-2 space-y-1.5 text-left">
+            <li v-for="el in item.list" :key="el" class="flex gap-2.5">
+              <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+              <span>{{ el }}</span>
+            </li>
+          </ul>
+          <p v-if="item.after" class="text-justify-md relative mt-2">{{ item.after }}</p>
         </div>
 
         <!-- Images (1 à 3) à côté du texte -->
