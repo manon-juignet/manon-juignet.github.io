@@ -15,6 +15,13 @@ const route = useRoute()
 const project = computed(() => findProject(route.params.slug))
 const nav = computed(() => neighbours(route.params.slug))
 const details = computed(() => project.value?.details ?? {})
+// Cadre d'en-tête en 16:9, sauf pour une photo plus large (ex. 3:1) :
+// le cadre prend alors ses proportions, sans bandes vides.
+const coverRatio = computed(() => {
+  const img = project.value?.image
+  const r = img?.w && img?.h ? img.w / img.h : 0
+  return r > 16 / 9 ? `${img.w} / ${img.h}` : '16 / 9'
+})
 
 // Nom de fichier d'un chemin : 'images/projets/x/photo.webp' → 'photo.webp'
 const fileName = (src) => src?.split('/').pop()
@@ -100,7 +107,7 @@ const skills = computed(() =>
 
     <!-- Image principale : un clic l'agrandit (masquée avec hideCover) -->
     <div v-if="!project.hideCover" class="container-site mt-10">
-      <div class="aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-surface p-3">
+      <div class="overflow-hidden rounded-3xl border border-line bg-surface p-3" :style="{ aspectRatio: coverRatio }">
         <button
           v-if="project.image?.src"
           type="button"
