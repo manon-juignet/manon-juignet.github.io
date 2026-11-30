@@ -5,8 +5,11 @@
 // Téléphone : images sous le texte.
 // Plus de 3 images (ex. folios) : grille compacte de vignettes sous le texte.
 // Un cadre « image à venir » (placeholder) s'affiche sans être cliquable.
+// layout: 'carousel' : texte en pleine largeur, puis un carrousel d'images.
+// Le clic y ouvre l'agrandissement limité aux images du carrousel.
 import { asset } from '../utils/typo'
 import MediaFigure from './MediaFigure.vue'
+import MediaCarousel from './MediaCarousel.vue'
 
 defineProps({
   // [{ title, body, media: [{ type: 'image', image } | { type: 'video', video }] }]
@@ -18,7 +21,9 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
 const isWide = (img) => img.kind === 'schema' && img.w / img.h >= 1.4
 const full = (m) => m.type === 'video' || (!m.image.placeholder && isWide(m.image))
 // Côte à côte jusqu'à 3 vraies images (un cadre « à venir » ne compte pas)
-const side = (item) => item.media.length > 0 && item.media.filter((m) => !m.image?.placeholder).length <= 3
+const carousel = (item) => item.layout === 'carousel' && item.media.some((m) => m.type === 'image' && !m.image.placeholder)
+const carouselImages = (item) => item.media.filter((m) => m.type === 'image' && !m.image.placeholder).map((m) => m.image)
+const side = (item) => !carousel(item) && item.media.length > 0 && item.media.filter((m) => !m.image?.placeholder).length <= 3
 // Pleine largeur : image seule, schéma large, ou dernière image restée seule
 // sur sa ligne (nombre impair d'images en demi-largeur).
 function spansFull(media, m) {
@@ -88,6 +93,14 @@ function spansFull(media, m) {
             </div>
           </template>
         </div>
+
+        <!-- Carrousel en pleine largeur sous le texte -->
+        <MediaCarousel
+          v-else-if="carousel(item)"
+          :images="carouselImages(item)"
+          :label="`Images : ${item.title}`"
+          @open="$emit('open', $event, carouselImages(item))"
+        />
 
         <!-- Plus de 3 images : vignettes compactes -->
         <ul v-else-if="item.media.length" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

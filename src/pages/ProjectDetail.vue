@@ -15,6 +15,13 @@ const route = useRoute()
 const project = computed(() => findProject(route.params.slug))
 const nav = computed(() => neighbours(route.params.slug))
 const details = computed(() => project.value?.details ?? {})
+// Cadre d'en-tête en 16:9, sauf pour une photo plus large (ex. 3:1) :
+// le cadre prend alors ses proportions, sans bandes vides.
+const coverRatio = computed(() => {
+  const img = project.value?.image
+  const r = img?.w && img?.h ? img.w / img.h : 0
+  return r > 16 / 9 ? `${img.w} / ${img.h}` : '16 / 9'
+})
 
 // Nom de fichier d'un chemin : 'images/projets/x/photo.webp' → 'photo.webp'
 const fileName = (src) => src?.split('/').pop()
@@ -53,8 +60,12 @@ const allImages = computed(() => {
   return list
 })
 const open = ref(null)
-const openAt = (src) => {
-  const i = allImages.value.findIndex((g) => g.src === src)
+// Images parcourues dans l'agrandissement : toute la page, ou seulement
+// celles d'un carrousel quand on l'ouvre depuis le carrousel
+const lightboxImages = ref([])
+const openAt = (src, group = null) => {
+  lightboxImages.value = group ?? allImages.value
+  const i = lightboxImages.value.findIndex((g) => g.src === src)
   open.value = i >= 0 ? i : null
 }
 watch(() => route.params.slug, () => (open.value = null))
@@ -94,9 +105,9 @@ const skills = computed(() =>
       </div>
     </header>
 
-    <!-- Image principale : un clic l'agrandit -->
-    <div class="container-site mt-10">
-      <div class="aspect-[16/9] overflow-hidden rounded-3xl border border-line bg-surface p-3">
+    <!-- Image principale : un clic l'agrandit (masquée avec hideCover) -->
+    <div v-if="!project.hideCover" class="container-site mt-10">
+      <div class="overflow-hidden rounded-3xl border border-line bg-surface p-3" :style="{ aspectRatio: coverRatio }">
         <button
           v-if="project.image?.src"
           type="button"
@@ -206,7 +217,7 @@ const skills = computed(() =>
         <span class="font-display text-lg font-semibold text-title group-hover:text-primary">{{ nav.next.title }}</span>
       </RouterLink>
     </nav>
-    <ImageLightbox v-model:index="open" :images="allImages" />
+    <ImageLightbox v-model:index="open" :images="lightboxImages" />
   </article>
 
   <NotFound v-else />

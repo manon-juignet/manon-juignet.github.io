@@ -53,6 +53,14 @@
 //               Elles s’affichent à côté du paragraphe ; au-delà de 3, en
 //               vignettes. La galerie du bas ne garde que les images qui ne
 //               sont utilisées dans aucun paragraphe.
+//               Carrousel : ajoute layout: 'carousel' au bloc pour montrer ses
+//               images une par une (flèches, balayage au doigt, compteur,
+//               légende), sous le texte en pleine largeur. Idéal pour des
+//               folios ou une série de schémas :
+//               { title: '…', body: '…', images: ['a.webp', 'b.webp'], layout: 'carousel' }
+//  - hideCover : true = masque l'image en haut de la fiche (utile quand toutes
+//               les images sont dans un carrousel). La carte du projet, sur
+//               l'accueil et la page Projets, garde son image.
 //  - details.stats  : les gros chiffres (valeur + explication), ou []
 //  - details.lesson : « Ce que j'en retiens », ou null
 // ===================================================================
@@ -206,12 +214,15 @@ export default [
     details: {
       story: [
         { title: 'L’existant', body: 'Après démontage : un interrupteur marche/arrêt, un relais de puissance et de commande, deux batteries 12 V en série (24 V), un moteur à courant continu, une chaîne et une roue. La vitesse était unique, avec une commande « tout ou rien » : l’axe d’amélioration retenu est de la rendre variable.', images: ['trottinette-electrique-demontee.webp'] },
-        { title: 'Analyse fonctionnelle', body: 'Le relais est remplacé par un hacheur, et l’interrupteur par un potentiomètre. Sur les chaînes d’information et d’énergie, les éléments de la version améliorée apparaissent en rouge. Un variateur à un seul quadrant a été retenu pour respecter les contraintes de temps et de coût.', images: ['chaine-d-information-et-d-energie-avec-les-amelior.webp', 'schema-structurel.webp'] },
-        { title: 'La solution', body: 'Le hacheur, sans marche arrière ni régénération, est piloté en PWM : un MOSFET associé à une diode pour la puissance, un AOP en comparateur pour le signal de commande, un NE555 qui fournit le signal triangle, un potentiomètre pour la consigne de vitesse et un régulateur qui adapte les 24 V des batteries à la partie commande. Chaque élément a été étudié séparément, puis assemblé, avec des protocoles de test.', images: ['carte-de-commande.webp'] },
+        { title: 'Analyse fonctionnelle', body: 'Le relais est remplacé par un hacheur, et l’interrupteur par un potentiomètre. Sur les chaînes d’information et d’énergie, les éléments de la version améliorée apparaissent en rouge. Un variateur à un seul quadrant a été retenu pour respecter les contraintes de temps et de coût.', images: ['chaine-d-information-et-d-energie-avec-les-amelior.webp'] },
+        { title: 'La solution', body: 'Le hacheur, sans marche arrière ni régénération, est piloté en PWM : un MOSFET associé à une diode pour la puissance, un AOP en comparateur pour le signal de commande, un NE555 qui fournit le signal triangle, un potentiomètre pour la consigne de vitesse et un régulateur qui adapte les 24 V des batteries à la partie commande. Chaque élément a été étudié séparément, puis assemblé, avec des protocoles de test.', images: ['schema-structurel.webp', 'carte-de-commande.webp'] },
         { title: 'Ce qui a coincé', body: 'Le condensateur C4, censé lisser le courant d’alimentation et préserver les batteries, n’a pas pu être adapté : il chauffait ou perturbait le signal PWM. Un transistor de remplacement, en apparence équivalent, déformait le PWM avec des états transitoires, probablement à cause de sa capacité de grille : retour au modèle initial, de capacité plus faible.', images: ['carte-de-puissance-vue-du-dessus-avec-les-condensa.webp', 'carte-de-puissance-vue-du-dessous.webp'] },
         { title: 'Résultats', body: 'La carte a été conçue, mais la version finale n’a pas pu être imprimée.', images: [] },
       ],
-      stats: [{ value: '24 V', label: 'deux batteries 12 V en série' }],
+      stats: [
+        { value: '24 V', label: 'deux batteries 12 V en série' },
+        { value: 'Un variateur', label: 'pour remplacer une commande tout ou rien' },
+      ],
       lesson: null,
     },
   },
@@ -233,15 +244,16 @@ export default [
       { src: 'images/projets/nf-c-15-100/tableau-de-repartition.webp', alt: 'Tableau de répartition', caption: 'Tableau de répartition', kind: 'schema', w: 960, h: 649 },
     ],
     github: null,
+    hideCover: true,
     skills: [
       { name: 'Concevoir', text: 'Proposer des solutions techniques liées à l’analyse fonctionnelle' },
       { name: 'Concevoir', text: 'Dérisquer les solutions techniques retenues (norme et notions de cours)' },
     ],
     details: {
       story: [
-        { title: 'Le point de départ', body: 'Concevoir l’installation électrique d’une maison conforme à la NF C 15-100, la norme qui garantit la sécurité des personnes et des biens. Données imposées : surfaces des pièces, équipements fixes (chauffe-eau, sèche-linge), puissance du chauffage installé et références des disjoncteurs de tête et divisionnaires.', images: [] },
-        { title: 'Ma démarche', body: 'D’abord les besoins des occupants, selon les exigences de la norme liées à la taille des pièces. Ensuite, la répartition des appareils par circuit et le choix de chaque disjoncteur, calibre et courbe : par exemple un circuit dédié de 32 A pour le four. Les plans ne viennent qu’après.', images: ['tableau-de-repartition.webp'] },
-        { title: 'Livrables', body: 'Le schéma du tableau de répartition, un plan des prises et de l’éclairage, un plan prises, éclairage et chauffage, et une nomenclature en deux parties, chiffrée avec les prix Legrand et RS.', images: ['prises-et-eclairage.webp', 'prises-eclairage-et-chauffage.webp', 'nomenclature-1-2.webp', 'nomenclature-2-2.webp'] },
+        { title: 'Le point de départ', body: 'Concevoir l’installation électrique d’une maison conforme à la NF C 15-100, la norme qui garantit la sécurité des personnes et des biens. Données imposées : surfaces des pièces, équipements fixes (chauffe-eau, sèche-linge…), puissance du chauffage installé et besoins spécifiques, comme les zones 1 et 2, qui comportaient un garage et un atelier avec un nombre minimal de prises imposé.', images: [] },
+        { title: 'Ma démarche', body: 'D’abord les besoins des occupants, selon les exigences de la norme liées à la taille des pièces. Ensuite, la répartition des appareils par circuit et le choix de chaque disjoncteur, calibre et courbe : par exemple un circuit dédié de 32 A pour le four. Les plans ne viennent qu’après.', images: [] },
+        { title: 'Livrables', body: 'Le schéma du tableau de répartition, un plan des prises et de l’éclairage, un plan prises, éclairage et chauffage, et une nomenclature en deux parties, chiffrée avec les prix Legrand et RS.', images: ['tableau-de-repartition.webp', 'prises-et-eclairage.webp', 'prises-eclairage-et-chauffage.webp', 'nomenclature-1-2.webp', 'nomenclature-2-2.webp'], layout: 'carousel' },
       ],
       stats: [{ value: '5 163,40 €', label: 'de budget matériel estimé' }],
       lesson: null,
@@ -262,13 +274,14 @@ export default [
       { src: 'images/projets/installation-electrique/schema-elec-calc-2-2.webp', alt: 'Schéma rendu avec Elec Calc, version éducation (2/2)', caption: 'Schéma rendu avec Elec Calc, version éducation (2/2)', kind: 'schema', w: 594, h: 526 },
     ],
     github: null,
+    hideCover: true,
     skills: [
       { name: 'Concevoir', text: 'Dérisquer les solutions techniques retenues' },
     ],
     details: {
       story: [
         { title: 'Le point de départ', body: 'Prendre en main Elec Calc, un logiciel de conception d’installations électriques industrielles, en reprenant une installation existante et ses caractéristiques. Ce projet m’a aussi familiarisée avec la NF C 15-100.', images: [] },
-        { title: 'Ma démarche', body: 'Vérification de la section des conducteurs et du calibre des disjoncteurs selon la norme, puis export depuis le logiciel d’un dossier avec les éléments techniques et le schéma.', images: ['schema-elec-calc-1-2.webp', 'schema-elec-calc-2-2.webp'] },
+        { title: 'Ma démarche', body: 'Vérification de la section des conducteurs et du calibre des disjoncteurs selon la norme, puis export depuis le logiciel d’un dossier avec les éléments techniques et le schéma.', images: ['schema-elec-calc-1-2.webp', 'schema-elec-calc-2-2.webp'], layout: 'carousel' },
       ],
       stats: [],
       lesson: null,
@@ -283,8 +296,9 @@ export default [
     context: 'Projet de cours · BUT 2 · 2025-2026',
     team: null,
     tags: ['SEE Electrical', 'DALI', 'Automate', 'Câblage'],
-    image: { src: 'images/projets/cablage-tgbt/couloir-et-bureau.webp', alt: 'Couloir et bureau', kind: 'photo', w: 904, h: 516 },
+    image: { src: 'images/projets/cablage-tgbt/maquette-cablee.webp', alt: 'Armoire de la maquette, câblée et repérée', kind: 'photo', w: 1600, h: 563 },
     gallery: [
+      { src: 'images/projets/cablage-tgbt/maquette-cablee.webp', alt: 'Armoire de la maquette, câblée et repérée', caption: 'Armoire de la maquette, câblée et repérée', kind: 'photo', w: 1600, h: 563 },
       { src: 'images/projets/cablage-tgbt/borniers-vers-les-etages-et-dispositif-du-sous-sol.webp', alt: 'Borniers vers les étages et dispositif du sous-sol', caption: 'Borniers vers les étages et dispositif du sous-sol', kind: 'photo', w: 919, h: 522 },
       { src: 'images/projets/cablage-tgbt/couloir-et-bureau.webp', alt: 'Couloir et bureau', caption: 'Couloir et bureau', kind: 'photo', w: 904, h: 516 },
       { src: 'images/projets/cablage-tgbt/maquette-a-cabler.webp', alt: 'Maquette à câbler', caption: 'Maquette à câbler', kind: 'photo', w: 268, h: 679 },
@@ -305,10 +319,24 @@ export default [
     ],
     details: {
       story: [
-        { title: 'Le système', body: 'Une maquette de bâtiment alimentée par des panneaux solaires. Au sous-sol, un automate gère les charges par un bus DALI et des signaux TOR 24 V DC. À l’étage : un couloir, un bureau et une salle de classe, avec éclairages, prises, détecteurs de présence et boutons-poussoirs. Objectif : réaliser l’armoire avec les fournitures du client, câbler l’étage et le relier à l’automate.', images: ['maquette-a-cabler.webp', 'salle-de-classe.webp', 'couloir-et-bureau.webp'] },
+        { title: 'Le système', body: 'Une maquette de bâtiment alimentée par des panneaux solaires. Au sous-sol, un automate gère les charges par un bus DALI et des signaux TOR 24 V DC. À l’étage : un couloir, un bureau et une salle de classe, avec éclairages, prises, détecteurs de présence et boutons-poussoirs. Objectif : réaliser l’armoire avec les fournitures du client, câbler l’étage et le relier à l’automate.', images: ['couloir-et-bureau.webp', 'salle-de-classe.webp'] },
         { title: 'Comprendre le système', body: 'Analyse des fiches techniques du client et de la répartition des capteurs, spots, prises et boutons dans chaque pièce, puis un schéma de principe pour comprendre le fonctionnement d’ensemble.', images: ['schema-de-principe.webp'] },
-        { title: 'Le schéma de câblage', body: 'Un schéma détaillé sous SEE Electrical : tableau de distribution, circuits de chaque pièce, alimentation des LED 24 V, répartiteur DALI, code couleurs et sections des câbles, et nomenclature du matériel.', images: ['folio-04-tableau-de-distribution.webp', 'folio-05-couloir.webp', 'folio-06-prises-bureau-salle-de-classe.webp', 'folio-07-alimentation-led-capteur.webp', 'folio-08-module-entree-capteur.webp', 'folio-09-repartiteur-dali.webp', 'folio-13-code-couleurs-cables.webp', 'folio-14-nomenclature.webp'] },
-        { title: 'Câbler la maquette', body: 'Repérage des signaux qui arrivent aux borniers depuis le sous-sol et l’étage, pour fabriquer des connecteurs compatibles, puis câblage de la maquette.', images: ['borniers-vers-les-etages-et-dispositif-du-sous-sol.webp'] },
+        {
+          title: 'Le schéma de câblage',
+          body: 'Repérage des signaux qui arrivent aux borniers depuis le sous-sol et l’étage, puis création d’un dossier détaillé sous SEE Electrical :',
+          list: [
+            'schéma avec tableau de distribution ;',
+            'circuits de chaque pièce ;',
+            'alimentation des LED 24 V ;',
+            'répartiteur DALI ;',
+            'borniers ;',
+            'code couleurs, noms et sections des câbles ;',
+            'nomenclature du matériel.',
+          ],
+          images: ['folio-04-tableau-de-distribution.webp', 'folio-05-couloir.webp', 'folio-06-prises-bureau-salle-de-classe.webp', 'folio-07-alimentation-led-capteur.webp', 'folio-08-module-entree-capteur.webp', 'folio-09-repartiteur-dali.webp', 'folio-13-code-couleurs-cables.webp', 'folio-14-nomenclature.webp'],
+          layout: 'carousel',
+        },
+        { title: 'Câbler la maquette', body: 'Repérage des bornes des appareils et des entrées utilisées, puis câblage de la maquette avec un tournevis dynamométrique, pour serrer au bon couple. Les câbles ont ensuite été repérés avec des bagues qui portent les mêmes noms que sur les schémas.', images: ['maquette-cablee.webp', 'borniers-vers-les-etages-et-dispositif-du-sous-sol.webp'] },
       ],
       stats: [],
       lesson: null,
