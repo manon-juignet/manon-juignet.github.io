@@ -11,7 +11,7 @@ const isWide = (img) => img.kind === 'schema' && img.w && img.h && img.w / img.h
 
 <template>
   <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    <li v-for="img in images" :key="img.src" :class="isWide(img) ? 'sm:col-span-2 lg:col-span-3' : ''">
+    <li v-for="img in images" :key="img.src ?? img.name" :class="isWide(img) ? 'sm:col-span-2 lg:col-span-3' : ''">
       <MediaFigure :image="img" @open="$emit('open', $event)" />
     </li>
   </ul>

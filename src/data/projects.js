@@ -15,8 +15,6 @@
 //  - level    : 'BUT 1', 'BUT 2', 'BUT 3'… (sert au filtre de la page Projets)
 //  - featured : 1, 2 ou 3 = mis en avant sur l'accueil dans cet ordre.
 //               Supprime la ligne pour ne pas le mettre en avant.
-//  - upcoming : true = badge « À venir » (projet pas encore réalisé).
-//               Supprime la ligne quand le projet est fait.
 //  - team     : coéquipiers à créditer, ou null
 //  - image    : vignette de la carte. null = cadre « image à venir ». Sinon :
 //               { src: 'images/projets/mon-slug/photo.webp', alt: 'Description',
@@ -30,6 +28,13 @@
 //               w et h : largeur et hauteur de l'image en pixels (visibles
 //               dans les propriétés du fichier) : évitent que la page saute.
 //               Un clic sur une image l'affiche en grand.
+//               Image pas encore disponible : un cadre « image à venir »,
+//               avec sa légende, non cliquable :
+//               { placeholder: true, name: 'routage-carte.webp', caption: '…', kind: 'schema' }
+//               Quand la photo arrive, dépose-la dans le dossier du projet,
+//               puis remplace « placeholder: true » par
+//               src: 'images/projets/mon-slug/routage-carte.webp', w: …, h: …
+//               (name peut rester : c'est lui que cite le paragraphe).
 //  - video    : vidéo en tête de galerie, ou absent :
 //               { src: '…mp4', poster: '…webp', caption: '…' }
 //  - github   : lien vers le code, ou null
@@ -55,16 +60,47 @@ export default [
     type: 'cours',
     level: 'BUT 3',
     featured: 2,
-    upcoming: true,
     title: 'Création d’un onduleur',
-    summary: 'Projet de BUT 3 à venir : conception d’un onduleur.',
-    context: 'BUT 3 · à venir',
-    team: null,
-    tags: ['Électronique de puissance'],
-    image: null,
-    gallery: [],
+    summary: 'Conception d’un onduleur qui convertit 36 V continu en 24 V alternatif, pour 150 VA.',
+    context: 'BUT 3 · SAÉ 5.01, électronique de puissance',
+    team: 'En binôme',
+    tags: ['Électronique de puissance', 'Push-pull', 'MOSFET', 'Filtre LC', 'PSIM'],
+    image: { src: 'images/projets/onduleur/photo-dessus-carte.webp', alt: 'Carte de l’onduleur vue du dessus, avec le transformateur et la bobine', kind: 'photo', w: 1600, h: 1200 },
+    gallery: [
+      { src: 'images/projets/onduleur/photo-dessus-carte.webp', alt: 'Carte de l’onduleur vue du dessus, avec le transformateur et la bobine', caption: 'Carte de l’onduleur vue du dessus, avec le transformateur et la bobine', kind: 'photo', w: 1600, h: 1200 },
+      { src: 'images/projets/onduleur/schema-pont-en-h.webp', alt: 'Architecture en pont en H, avec filtre passe-bas LC', caption: 'Architecture en pont en H, avec filtre passe-bas LC', kind: 'schema', w: 1126, h: 466 },
+      { src: 'images/projets/onduleur/schema-push-pull.webp', alt: 'Architecture push-pull : deux transistors, un transformateur et un filtre LC', caption: 'Architecture push-pull : deux transistors, un transformateur et un filtre LC', kind: 'schema', w: 1024, h: 468 },
+      { src: 'images/projets/onduleur/simulation-sortie-push-pull.webp', alt: 'Simulation finale : courant et tension de sortie', caption: 'Simulation finale : courant et tension de sortie', kind: 'schema', w: 504, h: 300 },
+      { src: 'images/projets/onduleur/simulation-spectre-push-pull.webp', alt: 'Simulation finale : spectre de fréquences de la sortie', caption: 'Simulation finale : spectre de fréquences de la sortie', kind: 'schema', w: 699, h: 615 },
+      { src: 'images/projets/onduleur/simulation-mosfet-push-pull.webp', alt: 'Simulation finale : courant et tension d’un MOSFET', caption: 'Simulation finale : courant et tension d’un MOSFET', kind: 'schema', w: 556, h: 313 },
+      { src: 'images/projets/onduleur/test-tensions-commande-mosfet.webp', alt: 'Test : tensions de commande des MOSFET à l’oscilloscope', caption: 'Test : tensions de commande des MOSFET à l’oscilloscope', kind: 'photo', w: 1600, h: 1200 },
+      { src: 'images/projets/onduleur/test-sortie-entree-5v.webp', alt: 'Test : tension de sortie avec 5 V en entrée', caption: 'Test : tension de sortie avec 5 V en entrée', kind: 'schema', w: 721, h: 331 },
+      // Photo du routage à venir : remplacer « placeholder: true » par
+      // src: 'images/projets/onduleur/routage-carte.webp', w: …, h: …
+      { placeholder: true, name: 'routage-carte.webp', caption: 'Routage de la carte (photo à venir)', kind: 'schema' },
+    ],
     github: null,
-    details: { story: [], stats: [], lesson: null },
+    skills: [
+      { name: 'Concevoir', text: 'Proposer des solutions techniques et les dérisquer (choix de l’architecture et de la commande)' },
+      { name: 'Vérifier', text: 'Définir et appliquer une procédure d’essai par paliers' },
+    ],
+    details: {
+      story: [
+        { title: 'Le point de départ', body: 'Concevoir un onduleur à partir d’un cahier des charges : tension de sortie de 24 V AC efficace ±10 %, tension d’entrée de 25 à 40 V DC, puissance nominale de 150 VA et courant nominal de 6,25 A, pour exploiter le point nominal du transformateur placé en aval. Les pertes doivent être minimales et la carte tenir dans 195 × 70 mm.', images: ['photo-dessus-carte.webp'] },
+        { title: 'Choisir l’architecture', body: 'Deux architectures ont été comparées. Le pont en H, avec 4 interrupteurs et un filtre LC, est simple à monter, mais ses pertes de conduction et de commutation sont élevées. Le push-pull, avec 2 transistors, un transformateur et un filtre LC, a moins de pertes de conduction, mais impose environ 72 V aux transistors, et son transformateur est sensible aux hautes fréquences.', images: ['schema-pont-en-h.webp', 'schema-push-pull.webp'] },
+        { title: 'Choisir la commande', body: 'La commande pleine onde (2 commutations par période à 50 Hz) limite les pertes, mais demande un filtrage plus exigeant. La commande MLI (porteuse d’environ 20 kHz) allège le filtre, mais ajoute des pertes de commutation et complique la commande. Surtout, la MLI n’est pas compatible avec le push-pull, sauf avec un transformateur haute fréquence, une technologie que mon binôme et moi ne maîtrisons pas. Choix retenu : push-pull avec filtre LC, en commande pleine onde.', images: [] },
+        { title: 'Dimensionner', body: 'MOSFET à diode intégrée, d’au moins 72 V et 6 A. Transformateur de rapport 1:1, à deux enroulements primaires de 36 V, 2 A et 50 Hz. Filtre coupé à 70 Hz, avec un condensateur film de 60 nF / 250 V et une bobine de 82 mH bobinée à la main. En simulation, la sortie atteint environ 26 V efficaces avec un THD d’environ 8,9 % (exigence : moins de 10 %). Le rendement est d’environ 96,5 % sous PSIM et 96,6 % par le calcul, sans besoin de radiateur.', images: ['simulation-sortie-push-pull.webp', 'simulation-spectre-push-pull.webp', 'simulation-mosfet-push-pull.webp', 'routage-carte.webp'] },
+        { title: 'Tester la carte', body: 'Protocole par étapes : contrôle visuel, tests passifs (plan de masse, isolation galvanique, pistes, courts-circuits), tests sous tension par paliers (5 V, 10 V, 20 V, 36 V), puis test au point nominal avec wattmètres. Les tests passifs et la partie commande sont validés.', images: ['test-tensions-commande-mosfet.webp', 'test-sortie-entree-5v.webp'] },
+        { title: 'Ce qui a coincé', body: 'La partie puissance n’est validée que jusqu’à 10 V : à 20 V et 36 V, la bobine sature, et la saturation apparaît aussi avec le transformateur réseau à 8 V. Le courant de sortie a été limité à 1,1 A, en dessous des 6,25 A demandés : un compromis entre le THD, l’encombrement et le coût.', images: [] },
+        { title: 'Résultats', body: 'Au point nominal (19,3 V en entrée), la carte absorbe 53,3 W et fournit 36,7 W utiles, soit un rendement de 68,8 %. C’est loin des 96 % calculés, en partie à cause de la bobine bobinée à la main et des résistances internes non prises en compte dans le calcul.', images: [] },
+      ],
+      stats: [
+        { value: '150 VA', label: 'puissance nominale visée' },
+        { value: '96,6 %', label: 'rendement calculé' },
+        { value: '68,8 %', label: 'rendement mesuré au point nominal' },
+      ],
+      lesson: null,
+    },
   },
 
   // ----------------------------- BUT 2 -----------------------------
