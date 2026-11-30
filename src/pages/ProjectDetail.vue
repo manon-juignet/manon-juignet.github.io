@@ -15,12 +15,22 @@ const route = useRoute()
 const project = computed(() => findProject(route.params.slug))
 const nav = computed(() => neighbours(route.params.slug))
 const details = computed(() => project.value?.details ?? {})
-// Cadre d'en-tête en 16:9, sauf pour une photo plus large (ex. 3:1) :
-// le cadre prend alors ses proportions, sans bandes vides.
-const coverRatio = computed(() => {
+// Cadre d'en-tête :
+// - photo plus large que 16:9 (ex. 3:1) : cadre pleine largeur, aux
+//   proportions de la photo ;
+// - photo plus étroite (carrée, portrait) : cadre aux proportions de la
+//   photo, centré, haut de 520 px au plus, et jamais plus de 1,5 fois la
+//   largeur réelle de l'image, pour qu'elle reste nette ;
+// - sans image : cadre 16:9 « image à venir ».
+const COVER_MAX_H = 520
+const COVER_PAD = 26 // padding (2 × 12 px) + bordure (2 × 1 px)
+const cover = computed(() => {
   const img = project.value?.image
   const r = img?.w && img?.h ? img.w / img.h : 0
-  return r > 16 / 9 ? `${img.w} / ${img.h}` : '16 / 9'
+  if (!img?.src || !r) return { frame: { aspectRatio: '16 / 9' }, inner: null, narrow: false }
+  if (r >= 16 / 9) return { frame: { aspectRatio: `${img.w} / ${img.h}` }, inner: null, narrow: false }
+  const width = Math.round(Math.min(img.w * 1.5, COVER_MAX_H * r)) + COVER_PAD
+  return { frame: { maxWidth: `min(100%, ${width}px)` }, inner: { aspectRatio: `${img.w} / ${img.h}` }, narrow: true }
 })
 
 // Nom de fichier d'un chemin : 'images/projets/x/photo.webp' → 'photo.webp'
@@ -107,11 +117,17 @@ const skills = computed(() =>
 
     <!-- Image principale : un clic l'agrandit (masquée avec hideCover) -->
     <div v-if="!project.hideCover" class="container-site mt-10">
-      <div class="overflow-hidden rounded-3xl border border-line bg-surface p-3" :style="{ aspectRatio: coverRatio }">
+      <div
+        class="overflow-hidden rounded-3xl border border-line bg-surface p-3"
+        :class="cover.narrow ? 'mx-auto' : ''"
+        :style="cover.frame"
+      >
         <button
           v-if="project.image?.src"
           type="button"
-          class="block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl"
+          class="block w-full cursor-zoom-in overflow-hidden rounded-2xl"
+          :class="cover.inner ? '' : 'h-full'"
+          :style="cover.inner"
           @click="openAt(project.image.src)"
         >
           <MediaFrame :image="project.image" eager contain />

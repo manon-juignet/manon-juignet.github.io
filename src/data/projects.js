@@ -301,7 +301,6 @@ export default [
       { src: 'images/projets/cablage-tgbt/maquette-cablee.webp', alt: 'Armoire de la maquette, câblée et repérée', caption: 'Armoire de la maquette, câblée et repérée', kind: 'photo', w: 1600, h: 563 },
       { src: 'images/projets/cablage-tgbt/borniers-vers-les-etages-et-dispositif-du-sous-sol.webp', alt: 'Borniers vers les étages et dispositif du sous-sol', caption: 'Borniers vers les étages et dispositif du sous-sol', kind: 'photo', w: 919, h: 522 },
       { src: 'images/projets/cablage-tgbt/couloir-et-bureau.webp', alt: 'Couloir et bureau', caption: 'Couloir et bureau', kind: 'photo', w: 904, h: 516 },
-      { src: 'images/projets/cablage-tgbt/maquette-a-cabler.webp', alt: 'Maquette à câbler', caption: 'Maquette à câbler', kind: 'photo', w: 268, h: 679 },
       { src: 'images/projets/cablage-tgbt/salle-de-classe.webp', alt: 'Salle de classe', caption: 'Salle de classe', kind: 'photo', w: 937, h: 510 },
       { src: 'images/projets/cablage-tgbt/schema-de-principe.webp', alt: 'Schéma de principe', caption: 'Schéma de principe', kind: 'schema', w: 1161, h: 436 },
       { src: 'images/projets/cablage-tgbt/folio-04-tableau-de-distribution.webp', alt: 'Folio 4 : tableau de distribution', caption: 'Folio 4 : tableau de distribution', kind: 'schema', w: 1800, h: 1273 },
