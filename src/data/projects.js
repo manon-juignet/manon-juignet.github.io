@@ -156,16 +156,25 @@ export default [
     ],
     details: {
       story: [
-        { title: 'Le point de départ', body: 'Rendre un refuge de montagne autonome en électricité, en répondant à un appel d’offres avec du matériel imposé : 8 panneaux photovoltaïques, un régulateur de charge et un onduleur. Première étape : vérifier dans les documentations techniques que ces éléments étaient compatibles.', images: ['synthese-de-la-chaine-d-energie.webp'] },
-        { title: 'Dimensionner la production', body: 'Nous avons estimé la consommation du refuge à partir d’une liste d’appareils courants, en comptant certains (perceuse, éclairage) à pleine puissance : 1 001 W au total et environ 6,7 kWh par jour. La production atteint environ 6 kWh, dont environ 2 kWh stockés en batteries pour le soir. La chaîne d’énergie a ensuite été dessinée sous QElectroTech.', images: ['puissance-consommee-estimee.webp', 'energie-consommee-estimee.webp', 'schema-qet.webp'] },
-        { title: 'Simuler un compteur Linky', body: 'Deuxième partie du projet : simuler un compteur Linky qui affiche la puissance à différents points de la chaîne d’énergie. Après l’analyse fonctionnelle du compteur, chaque membre du groupe a pris en charge une partie de l’appareil.', images: ['analyse-fonctionnelle-d-un-compteur-linky.webp'] },
-        { title: 'Ma partie : mesurer la puissance', body: 'Ma partie concernait les panneaux solaires. La puissance se calcule par P = U × I ; en courant continu, pas besoin de facteur de puissance. Autour d’un multiplieur existant, nous avons réalisé : un pont diviseur comme capteur de tension, un capteur de courant à effet Hall, un AOP soustracteur pour que 0 A corresponde à 0 V, un AOP amplificateur pour adapter la plage du signal, et des borniers pour l’entrée et la sortie des signaux.', images: ['schema-structurel.webp', 'photo-de-la-carte-electronique.webp', 'photo-de-la-carte-electronique-vue-du-dessus.webp'] },
+        { title: 'Le point de départ', body: 'Rendre un refuge de montagne autonome en électricité, en répondant à un appel d’offres avec du matériel imposé : 8 panneaux photovoltaïques, un régulateur de charge et un onduleur. Première étape : vérifier dans les documentations techniques que ces éléments étaient compatibles. Une synthèse de la chaîne d’énergie de l’installation a été dessinée.', images: ['synthese-de-la-chaine-d-energie.webp'] },
+        {
+          title: 'Dimensionner la production',
+          body: 'Nous avons estimé la consommation du refuge à partir d’une liste d’appareils courants, en comptant certains (perceuse, éclairage) à pleine puissance : 1 001 W au total et environ 6,7 kWh utilisés par jour. Cela nous a permis d’estimer une consommation maximale, en puissance et en énergie, afin de simuler le pire des cas.',
+          after: 'Côté production, on atteint presque 6 kWh, dont environ 2 kWh stockés en batteries pour le soir. La chaîne d’énergie a ensuite été dessinée sous QElectroTech.',
+          images: ['puissance-consommee-estimee.webp', 'energie-consommee-estimee.webp', 'schema-qet.webp'],
+        },
+        { title: 'Simuler un compteur Linky', body: 'Deuxième partie du projet : simuler un compteur Linky qui affiche la puissance à différents points de la chaîne d’énergie. Après l’analyse fonctionnelle du compteur, chaque groupe a pris en charge la mesure de la puissance à un point de la chaîne d’énergie.', images: ['analyse-fonctionnelle-d-un-compteur-linky.webp'] },
+        {
+          title: 'Notre partie : mesurer la puissance',
+          body: 'La partie de mon groupe concernait les panneaux solaires. La puissance se calcule par P = U × I ; étant en courant continu, le facteur de puissance vaut 1. Autour d’un multiplieur existant, nous avons réalisé : un pont diviseur comme capteur de tension, un capteur de courant à effet Hall, un AOP soustracteur pour que 0 A corresponde à 0 V, un AOP amplificateur pour adapter la plage du signal, et des borniers pour l’entrée et la sortie des signaux. Enfin, la carte a été routée et imprimée, et les composants soudés.',
+          images: ['schema-structurel.webp', 'photo-de-la-carte-electronique.webp', 'photo-de-la-carte-electronique-vue-du-dessus.webp'],
+        },
         { title: 'Résultats', body: 'La carte de mesure a été réalisée. Le microcontrôleur, qui devait faire le calcul final, n’a pas été programmé, faute de temps.', images: [] },
       ],
       stats: [
         { value: '8', label: 'panneaux photovoltaïques' },
         { value: '1 001 W', label: 'de puissance estimée' },
-        { value: '6,7 kWh', label: 'de besoins par jour' },
+        { value: '6,7 kWh', label: 'de besoins maximaux par jour' },
       ],
       lesson: null,
     },
