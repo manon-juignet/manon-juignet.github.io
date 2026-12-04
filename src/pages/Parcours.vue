@@ -52,25 +52,6 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
       </li>
     </ol>
 
-    <!-- Jobs étudiants : cartes compactes, plus discrètes que la frise -->
-    <section v-if="jobs.length" class="mt-16" aria-labelledby="jobs-titre">
-      <p class="eyebrow">En parallèle des études</p>
-      <h2 id="jobs-titre" class="mt-1 text-2xl font-semibold sm:text-3xl">Jobs étudiants</h2>
-      <ul class="mt-6 grid gap-4 md:grid-cols-2">
-        <li v-for="(job, i) in jobs" :key="i" class="rounded-2xl border border-line bg-surface/70 p-5">
-          <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-            <h3 class="font-sans text-base font-bold leading-snug text-title">{{ job.title }}</h3>
-            <span class="shrink-0 rounded-md bg-tag px-2 py-0.5 text-xs font-bold text-tag-ink">{{ job.period }}</span>
-          </div>
-          <p v-if="job.place || job.rhythm" class="mt-1 text-sm text-muted">
-            <span v-if="job.place">{{ job.place }}</span><span v-if="job.place && job.rhythm"> · </span
-            ><span v-if="job.rhythm">{{ job.rhythm }}</span>
-          </p>
-          <p v-for="pt in job.points" :key="pt" class="mt-2 text-sm">{{ pt }}</p>
-        </li>
-      </ul>
-    </section>
-
     <!-- Alternance : missions -->
     <section v-if="alternance?.missions?.length" id="alternance" class="mt-20 scroll-mt-24" aria-labelledby="alternance-titre">
       <h2 id="alternance-titre" class="text-3xl font-semibold sm:text-4xl">{{ alternance.title }}</h2>
@@ -100,6 +81,25 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
           ></div>
           <h3 class="relative text-xl font-semibold">{{ m.title }}</h3>
           <p class="text-justify-md relative mt-2">{{ m.body }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Jobs étudiants : cartes compactes, plus discrètes que la frise -->
+    <section v-if="jobs.length" class="mt-20" aria-labelledby="jobs-titre">
+      <p class="eyebrow">En parallèle des études</p>
+      <h2 id="jobs-titre" class="mt-1 text-2xl font-semibold sm:text-3xl">Jobs étudiants</h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        <li v-for="(job, i) in jobs" :key="i" class="rounded-2xl border border-line bg-surface/70 p-5">
+          <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+            <h3 class="font-sans text-base font-bold leading-snug text-title">{{ job.title }}</h3>
+            <span class="shrink-0 rounded-md bg-tag px-2 py-0.5 text-xs font-bold text-tag-ink">{{ job.period }}</span>
+          </div>
+          <p v-if="job.place || job.rhythm" class="mt-1 text-sm text-muted">
+            <span v-if="job.place">{{ job.place }}</span><span v-if="job.place && job.rhythm"> · </span
+            ><span v-if="job.rhythm">{{ job.rhythm }}</span>
+          </p>
+          <p v-for="pt in job.points" :key="pt" class="mt-2 text-sm">{{ pt }}</p>
         </li>
       </ul>
     </section>
