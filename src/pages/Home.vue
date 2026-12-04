@@ -117,7 +117,7 @@ const SYMBOLS = [
 
     <!-- Projets mis en avant -->
     <section class="container-site mt-20" aria-labelledby="projets-titre">
-      <SectionTitle id="projets-titre" tag="X2">
+      <SectionTitle id="projets-titre" tag="X2" kicker="Projets">
         Quelques réalisations
         <template #actions>
           <RouterLink to="/projets" class="btn btn-tous">

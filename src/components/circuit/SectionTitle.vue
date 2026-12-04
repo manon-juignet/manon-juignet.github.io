@@ -8,10 +8,13 @@ defineProps({
   tag: { type: String, default: '' }, // repère : X1, X2, C1…
   id: { type: String, default: undefined }, // id du titre (aria-labelledby)
   as: { type: String, default: 'h2' },
+  kicker: { type: String, default: '' }, // sur-titre (eyebrow) au-dessus
 })
 </script>
 
 <template>
+  <div>
+  <p v-if="kicker" class="eyebrow mb-1 pl-[54px] sm:pl-[88px]">{{ kicker }}</p>
   <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
     <div class="relative flex min-h-[50px] min-w-0 items-start md:min-h-16">
       <!-- Branchement depuis le fil rouge, centré sur la première ligne -->
@@ -29,7 +32,7 @@ defineProps({
       <component
         :is="as"
         :id="id"
-        class="min-w-0 py-[7px] font-display text-[32px] font-bold leading-[1.1] md:py-[7px] md:text-[46px]"
+        class="min-w-0 py-[7px] font-display text-[28px] font-bold leading-[1.1] [overflow-wrap:anywhere] min-[380px]:py-[7px] min-[380px]:text-[32px] md:text-[46px]"
       >
         <slot />
       </component>
@@ -37,5 +40,6 @@ defineProps({
     <div v-if="$slots.actions" class="flex items-center md:h-16">
       <slot name="actions" />
     </div>
+  </div>
   </div>
 </template>

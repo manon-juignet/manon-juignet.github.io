@@ -132,10 +132,27 @@ function onTouchEnd(e) {
 
 <style scoped>
 .carousel-btn {
-  @apply absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-surface/95 text-title shadow-sm transition-colors;
+  @apply absolute top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-lg bg-surface text-title;
+  border: 2px solid rgb(var(--c-title));
+  box-shadow: 3px 3px 0 rgb(var(--c-primary));
+  transition:
+    margin 0.12s ease,
+    box-shadow 0.12s ease;
 }
 .carousel-btn:hover {
-  @apply border-primary bg-primary text-on-primary;
+  margin: 2px 0 0 2px;
+  box-shadow: 1px 1px 0 rgb(var(--c-primary));
+}
+.carousel-btn:active {
+  margin: 3px 0 0 3px;
+  box-shadow: 0 0 0 rgb(var(--c-primary));
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-btn,
+  .carousel-btn:hover,
+  .carousel-btn:active {
+    transition: none;
+  }
 }
 
 .slide-next-enter-active,

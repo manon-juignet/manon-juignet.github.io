@@ -9,6 +9,7 @@ import StoryBlocks from '../components/StoryBlocks.vue'
 import ProjectGallery from '../components/ProjectGallery.vue'
 import ImageLightbox from '../components/ImageLightbox.vue'
 import AppIcon from '../components/AppIcon.vue'
+import SectionTitle from '../components/circuit/SectionTitle.vue'
 import NotFound from './NotFound.vue'
 
 const route = useRoute()
@@ -90,42 +91,48 @@ const skills = computed(() =>
   <article v-if="project" class="pt-8 md:pt-12">
     <!-- En-tête -->
     <header class="container-site">
-      <RouterLink to="/projets" class="inline-flex items-center gap-1 text-sm font-bold">
-        <AppIcon name="arrow-left" /> Tous les projets
-      </RouterLink>
+      <div class="card p-6 md:p-8">
+        <RouterLink to="/projets" class="inline-flex items-center gap-1 font-mono text-sm font-bold">
+          <AppIcon name="arrow-left" /> Tous les projets
+        </RouterLink>
 
-      <div class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
-        <TypeBadge :type="project.type" />
-        <span>{{ project.context }}</span>
-      </div>
-      <h1 class="mt-3 max-w-3xl text-4xl font-semibold sm:text-5xl">{{ project.title }}</h1>
-      <p class="mt-4 max-w-2xl text-lg">{{ project.summary }}</p>
-      <p v-if="project.team" class="mt-2 text-muted"><span class="font-bold">Équipe :</span> {{ project.team }}</p>
+        <div class="mt-6 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <TypeBadge :type="project.type" />
+          <span class="font-mono text-xs">{{ project.context }}</span>
+        </div>
+        <h1 class="mt-3 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl">{{ project.title }}</h1>
+        <p class="mt-4 max-w-2xl text-lg">{{ project.summary }}</p>
+        <p v-if="project.team" class="mt-2 text-muted"><span class="font-bold">Équipe :</span> {{ project.team }}</p>
 
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <ul class="flex flex-wrap gap-1.5" aria-label="Outils et méthodes">
-          <li v-for="tag in project.tags" :key="tag" class="rounded-md bg-tag px-2.5 py-1 text-sm font-bold text-tag-ink">
-            {{ tag }}
-          </li>
-        </ul>
-        <a v-if="project.github" :href="project.github" target="_blank" rel="noopener" class="btn px-4 py-1.5 text-sm">
-          <AppIcon name="code" /> Voir le code
-          <span class="sr-only">(nouvel onglet)</span>
-        </a>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <ul class="flex flex-wrap gap-1.5" aria-label="Outils et méthodes">
+            <li
+              v-for="tag in project.tags"
+              :key="tag"
+              class="inline-flex items-center gap-1.5 rounded bg-tag px-2.5 py-1 font-mono text-sm font-bold text-tag-ink"
+            >
+              <span class="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>{{ tag }}
+            </li>
+          </ul>
+          <a v-if="project.github" :href="project.github" target="_blank" rel="noopener" class="btn px-4 py-1.5 text-sm">
+            <AppIcon name="code" /> Voir le code
+            <span class="sr-only">(nouvel onglet)</span>
+          </a>
+        </div>
       </div>
     </header>
 
     <!-- Image principale : un clic l'agrandit (masquée avec hideCover) -->
     <div v-if="!project.hideCover" class="container-site mt-10">
       <div
-        class="overflow-hidden rounded-3xl border border-line bg-surface p-3"
+        class="card overflow-hidden p-3"
         :class="cover.narrow ? 'mx-auto' : ''"
         :style="cover.frame"
       >
         <button
           v-if="project.image?.src"
           type="button"
-          class="block w-full cursor-zoom-in overflow-hidden rounded-2xl"
+          class="block w-full cursor-zoom-in overflow-hidden rounded-md"
           :class="cover.inner ? '' : 'h-full'"
           :style="cover.inner"
           @click="openAt(project.image.src)"
@@ -133,7 +140,7 @@ const skills = computed(() =>
           <MediaFrame :image="project.image" eager contain />
           <span class="sr-only">Agrandir l’image</span>
         </button>
-        <div v-else class="h-full overflow-hidden rounded-2xl">
+        <div v-else class="h-full overflow-hidden rounded-md">
           <MediaFrame :image="project.image" eager contain />
         </div>
       </div>
@@ -141,24 +148,23 @@ const skills = computed(() =>
 
     <!-- En détail : chaque paragraphe avec ses images -->
     <section v-if="story.length" class="container-site mt-16" aria-labelledby="detail-titre">
-      <p class="eyebrow">Le projet</p>
-      <h2 id="detail-titre" class="mb-6 mt-1 text-3xl font-semibold">En détail</h2>
-      <StoryBlocks :items="story" @open="openAt" />
+      <SectionTitle id="detail-titre" tag="X1" kicker="Le projet">En détail</SectionTitle>
+      <StoryBlocks class="mt-8" :items="story" @open="openAt" />
     </section>
 
     <!-- Gros chiffres -->
     <section v-if="details.stats?.length" class="container-site mt-12" aria-label="Chiffres clés">
       <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div v-for="s in details.stats" :key="s.label" class="card flex flex-col-reverse gap-1 border-pro bg-pro p-6">
-          <dt class="text-muted">{{ s.label }}</dt>
-          <dd class="font-display text-4xl font-semibold text-title">{{ s.value }}</dd>
+        <div v-for="s in details.stats" :key="s.label" class="card stat flex flex-col-reverse gap-1 p-6">
+          <dt class="text-on-wine/90">{{ s.label }}</dt>
+          <dd class="font-display text-4xl font-bold text-on-wine">{{ s.value }}</dd>
         </div>
       </dl>
     </section>
 
     <!-- Ce que j'en retiens -->
     <section v-if="details.lesson" class="container-site mt-12">
-      <div class="on-dark relative overflow-hidden rounded-3xl bg-wine p-8 md:p-10">
+      <div class="on-dark card lesson relative overflow-hidden p-8 md:p-10">
         <div aria-hidden="true" class="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/30"></div>
         <h2 class="eyebrow relative font-sans text-on-wine">Ce que j’en retiens</h2>
         <p class="relative mt-3 max-w-3xl font-display text-2xl leading-snug text-on-wine">{{ details.lesson }}</p>
@@ -167,7 +173,7 @@ const skills = computed(() =>
 
     <!-- Galerie : images restantes (masquée si tout est dans les blocs) -->
     <section v-if="leftover.length || leftoverVideo" class="container-site mt-16" aria-labelledby="galerie-titre">
-      <h2 id="galerie-titre" class="mb-6 text-2xl font-semibold sm:text-3xl">{{ story.some((it) => it.media.length) ? 'Autres images' : 'Galerie' }}</h2>
+      <SectionTitle id="galerie-titre" tag="X2" class="mb-8">{{ story.some((it) => it.media.length) ? 'Autres images' : 'Galerie' }}</SectionTitle>
       <figure v-if="leftoverVideo" class="card mb-4 overflow-hidden p-2">
         <video
           :src="asset(leftoverVideo.src)"
@@ -186,21 +192,16 @@ const skills = computed(() =>
 
     <!-- Compétences mobilisées -->
     <section v-if="skills.length" class="container-site mt-16" aria-labelledby="skills-titre">
-      <h2 id="skills-titre" class="mb-6 text-2xl font-semibold sm:text-3xl">Compétences mobilisées</h2>
+      <SectionTitle id="skills-titre" tag="X3" class="mb-8">Compétences mobilisées</SectionTitle>
       <ul class="grid gap-4 sm:grid-cols-2">
         <li v-for="s in skills" :key="s.name + s.text">
           <RouterLink
             :to="s.competence ? { path: '/competences', hash: `#${s.competence.id}` } : '/competences'"
-            class="card group flex h-full items-start gap-4 p-5 no-underline hover:border-primary"
+            class="card press group flex h-full items-start gap-4 p-5 no-underline"
           >
-            <span
-              v-if="s.competence"
-              class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-pro font-display text-sm font-semibold text-pro-ink"
-              aria-hidden="true"
-              >{{ s.competence.code }}</span
-            >
+            <span v-if="s.competence" class="chip mt-1 shrink-0" aria-hidden="true">{{ s.competence.code }}</span>
             <span class="flex-1">
-              <span class="block font-display text-lg font-semibold text-title group-hover:text-primary">{{ s.name }}</span>
+              <span class="block font-display text-lg font-bold text-title group-hover:text-primary">{{ s.name }}</span>
               <span class="mt-0.5 block text-ink">{{ s.text }}</span>
             </span>
             <AppIcon name="arrow-right" class="mt-1 text-link transition-transform group-hover:translate-x-1" />
@@ -218,19 +219,19 @@ const skills = computed(() =>
       <RouterLink
         v-if="nav.previous"
         :to="`/projets/${nav.previous.slug}`"
-        class="card group flex flex-col gap-1 p-5 no-underline hover:border-primary"
+        class="card press group flex flex-col gap-1 p-5 no-underline"
       >
-        <span class="flex items-center gap-1 text-sm text-muted"><AppIcon name="arrow-left" /> Projet précédent</span>
-        <span class="font-display text-lg font-semibold text-title group-hover:text-primary">{{ nav.previous.title }}</span>
+        <span class="flex items-center gap-1 font-mono text-xs text-muted"><AppIcon name="arrow-left" /> Projet précédent</span>
+        <span class="font-display text-lg font-bold text-title group-hover:text-primary">{{ nav.previous.title }}</span>
       </RouterLink>
       <span v-else class="hidden sm:block"></span>
       <RouterLink
         v-if="nav.next"
         :to="`/projets/${nav.next.slug}`"
-        class="card group flex flex-col items-end gap-1 p-5 text-right no-underline hover:border-primary"
+        class="card press group flex flex-col items-end gap-1 p-5 text-right no-underline"
       >
-        <span class="flex items-center gap-1 text-sm text-muted">Projet suivant <AppIcon name="arrow-right" /></span>
-        <span class="font-display text-lg font-semibold text-title group-hover:text-primary">{{ nav.next.title }}</span>
+        <span class="flex items-center gap-1 font-mono text-xs text-muted">Projet suivant <AppIcon name="arrow-right" /></span>
+        <span class="font-display text-lg font-bold text-title group-hover:text-primary">{{ nav.next.title }}</span>
       </RouterLink>
     </nav>
     <ImageLightbox v-model:index="open" :images="lightboxImages" />
@@ -238,3 +239,16 @@ const skills = computed(() =>
 
   <NotFound v-else />
 </template>
+
+<style scoped>
+/* Chiffres clés : cartes en relief rouge foncé, texte crème */
+.stat {
+  --sh: rgb(var(--c-title));
+  background: rgb(var(--c-pro-ink));
+}
+/* Ce que j'en retiens : aplat bordeaux en relief */
+.lesson {
+  --sh: rgb(var(--c-primary));
+  background: rgb(var(--c-wine));
+}
+</style>
