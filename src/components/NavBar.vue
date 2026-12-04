@@ -20,8 +20,8 @@ const initials = computed(() =>
 const links = [
   { to: '/', label: 'Accueil', mobile: false },
   { to: '/projets', label: 'Projets', mobile: true },
-  { to: '/parcours', label: 'Parcours', mobile: true },
   { to: '/competences', label: 'Compétences', mobile: true },
+  { to: '/parcours', label: 'Parcours', mobile: true },
 ]
 
 const isActive = (to) =>

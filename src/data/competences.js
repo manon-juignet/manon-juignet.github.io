@@ -7,6 +7,8 @@
 //            skills: [{ name: 'Concevoir', … }] (le nom suffit).
 //  - code, name, title : affichés en tête de section
 //  - levels : un bloc par niveau (BUT 1 · novice, BUT 2 · intermédiaire…)
+//    - year   : 1, 2 ou 3 = l’année du BUT. Donne la couleur des titres des
+//               cartes et du badge de niveau : rose (1), rouge (2), bordeaux (3).
 //    - items : une carte par « Je suis capable de… »
 //      - claim  : la phrase, en titre de la carte
 //      - proof  : la preuve, en lien :
@@ -14,6 +16,12 @@
 //                 { label: 'Alternance chez Enedis' } → bloc Alternance
 //                 Plusieurs preuves : une liste [{ … }, { … }]
 //      - text   : le texte de la carte
+//      - list   : liste à puces après text, facultatif :
+//                 list: ['élément 1 ;', 'élément 2.']
+//      - after  : paragraphe après la liste, facultatif
+//      - carousel : images affichées une par une (flèches, balayage), sous
+//                 les autres images de la carte ; mêmes formes que images,
+//                 facultatif : carousel: ['images/projets/…/a.webp', '…/b.webp']
 //      - images : liste d'images, ou [] : aucune image n’est alors affichée.
 //                 Deux formes possibles, mélangeables :
 //                 • le chemin d'une image d'un projet : la légende, le type et
@@ -26,6 +34,8 @@
 //                     kind: 'photo', w: 634, h: 955 }
 //                   kind : 'photo' ou 'schema' (tableau, schéma : fond blanc) ;
 //                   w et h : largeur et hauteur en pixels
+//                   small: true = affichée en petit (320 px au plus), à côté
+//                   du texte : utile pour une photo floue ou peu détaillée
 //
 //  Astuce apostrophe : utilise ’ (apostrophe courbe) dans les textes.
 // ===================================================================
@@ -41,32 +51,52 @@ export default [
     levels: [
       {
         level: 'BUT 1 · novice',
+        year: 1,
         items: [
           {
             claim: 'Je suis capable de produire l’analyse fonctionnelle d’un système simple.',
             proof: { project: 'borne-de-recharge' },
-            text: 'Analyse du système pour comprendre le rôle de chaque sous-ensemble, en distinguant la partie commande (courants faibles) et la partie puissance (courants forts), avec les entrées, sorties, liaisons et fonctions.',
+            text: 'Analyse du système pour comprendre le rôle de chaque sous-ensemble en effectuant une analyse fonctionnelle. Elle distingue la partie commande (courants faibles) et la partie puissance (courants forts), avec les entrées, sorties, liaisons et fonctions.',
             images: ['images/projets/borne-de-recharge/schema-fonctionnel.webp'],
           },
           {
             claim: 'Je suis capable de réaliser un prototype pour des solutions techniques matérielles et logicielles.',
             proof: { project: 'console-retrogaming' },
-            text: 'Un prototype complet, de la carte électronique à la programmation de trois jeux : analyse du cahier des charges, conception de la carte en CAO, vérification et assemblage, puis programmation. Le prototype répond au cahier des charges.',
-            images: [
-              'images/projets/console-retrogaming/face-avant-de-la-carte.webp',
+            text: 'Création d’un prototype complet, de la carte électronique à la programmation de trois jeux. Ces étapes ont été suivies :',
+            list: [
+              'analyse du cahier des charges ;',
+              'conception de la carte en CAO ;',
+              'vérification et assemblage ;',
+              'programmation.',
+            ],
+            after: 'Le prototype répond au cahier des charges.',
+            images: ['images/projets/console-retrogaming/face-avant-de-la-carte.webp'],
+            carousel: [
               'images/projets/console-retrogaming/schema-structurel-1-2.webp',
+              'images/projets/console-retrogaming/schema-structurel-2-2.webp',
             ],
           },
           {
             claim: 'Je suis capable de rédiger un dossier de fabrication à partir d’un dossier de conception.',
             proof: { project: 'variateur-de-lumiere' },
-            text: 'À partir d’un schéma partiel et d’une version à améliorer selon un cahier des charges, un dossier exploitable par un fabricant ou un autre technicien : schéma structurel commenté, LED témoin, dimensions et densité de la carte, nomenclature, typon, implantation, perçage et routage.',
+            text: 'À partir d’un schéma partiel et d’une version à améliorer selon un cahier des charges, création d’un dossier exploitable par un fabricant ou un autre technicien. Il comprend :',
+            list: [
+              'schéma structurel commenté ;',
+              'explication du but de la LED témoin ;',
+              'dimensions et densité de la carte ;',
+              'nomenclature ;',
+              'typon ;',
+              'schéma d’implantation ;',
+              'plan de perçage ;',
+              'routage complet.',
+            ],
             images: ['images/projets/variateur-de-lumiere/la-face-du-dessus-du-prototype-avec-les-composants.webp'],
           },
         ],
       },
       {
         level: 'BUT 2 · intermédiaire',
+        year: 2,
         items: [
           {
             claim: 'Je suis capable de proposer des solutions techniques liées à l’analyse fonctionnelle.',
@@ -77,7 +107,7 @@ export default [
           {
             claim: 'Je suis capable de dérisquer les solutions techniques retenues.',
             proof: { project: 'nf-c-15-100' },
-            text: 'Prise en compte des risques, des contraintes et de la norme, par exemple dans le choix des disjoncteurs selon leur calibre et leur courbe, pour garantir la sécurité et le bon fonctionnement de l’installation.',
+            text: 'Prise en compte des risques, des contraintes et de la norme NF C 15-100, par exemple dans le choix des disjoncteurs selon leur calibre et leur courbe, pour garantir la sécurité et le bon fonctionnement de l’installation.',
             images: ['images/projets/nf-c-15-100/tableau-de-repartition.webp'],
           },
         ],
@@ -92,6 +122,7 @@ export default [
     levels: [
       {
         level: 'BUT 1 · novice',
+        year: 1,
         items: [
           {
             claim: 'Je suis capable d’appliquer une procédure d’essai.',
@@ -117,6 +148,7 @@ export default [
       },
       {
         level: 'BUT 2 · intermédiaire',
+        year: 2,
         items: [
           {
             claim: 'Je suis capable d’identifier les tests et mesures à mettre en place pour valider le fonctionnement d’un système.',
@@ -146,19 +178,20 @@ export default [
     levels: [
       {
         level: 'BUT 2 · intermédiaire',
+        year: 2,
         items: [
           {
             claim: 'Je suis capable d’exécuter l’entretien et le contrôle d’un système en respectant une procédure.',
             proof: ENEDIS,
-            text: 'Maintenance des cellules de protection de clients en 20 kV : contrôles périodiques, réglage des seuils de déclenchement, et parfois modification de la configuration de l’automate qui pilote le disjoncteur.',
+            text: 'La maintenance des cellules HTA de clients dont le point de livraison possède une tension de 20 kV comprend un contrôle précis de chaque élément de la chaîne de protection. La modification de la configuration de l’automate gérant les déclenchements de cette chaîne est parfois nécessaire en fonction de l’évolution du plan de protection et/ou du vieillissement des disjoncteurs. Le but est d’entretenir le plan de protection du réseau électrique en suivant une procédure.',
             images: [
-              { src: 'images/competences/automate-pilotant-le-disjoncteur.webp', caption: 'Automate pilotant le disjoncteur', alt: 'Automate pilotant le disjoncteur', kind: 'photo', w: 712, h: 660 },
+              { src: 'images/competences/automate-pilotant-le-disjoncteur.webp', small: true, caption: 'Automate pilotant le disjoncteur', alt: 'Automate pilotant le disjoncteur', kind: 'photo', w: 712, h: 660 },
             ],
           },
           {
             claim: 'Je suis capable d’exécuter une opération de maintenance.',
             proof: ENEDIS,
-            text: 'Interventions sur la chaîne de comptage des clients de plus de 36 kVA : vérification des mesures, relève des données, remplacement de la pile du compteur et contrôle du boîtier IP, avec un rapport à la fin de chaque intervention.',
+            text: 'Les interventions sur la chaîne de comptage des clients de plus de 36 kVA servent à effectuer la maintenance des compteurs. Elles comprennent une vérification des mesures, relève des données, remplacement de la pile du compteur et contrôle du boîtier IP (qui permet de transmettre les informations relevées par le compteur), avec un rapport à la fin de chaque intervention.',
             images: [
               { src: 'images/competences/armoire-de-comptage.webp', caption: 'Armoire de comptage', alt: 'Armoire de comptage', kind: 'photo', w: 634, h: 955 },
             ],
@@ -172,7 +205,7 @@ export default [
           {
             claim: 'Je suis capable d’identifier la cause racine d’un dysfonctionnement.',
             proof: ENEDIS,
-            text: 'Lors d’une recherche de pertes, le diagramme de Fresnel, observé au vérificateur de branchements, a montré deux fils de mesure de courant inversés : la consommation mesurée était environ deux tiers plus basse que la réalité.',
+            text: 'Après avoir trouvé un dysfonctionnement, il faut rechercher sa cause racine. Par exemple, lors d’une intervention sur un site dont la consommation mesurée était environ deux tiers plus basse qu’avant, le diagramme de Fresnel, observé au vérificateur de branchements, a montré deux fils de mesure de courant inversés.',
             images: [
               { src: 'images/competences/diagramme-de-fresnel.webp', caption: 'Diagramme de Fresnel observé grâce au vérificateur de branchements', alt: 'Diagramme de Fresnel observé grâce au vérificateur de branchements', kind: 'photo', w: 1280, h: 678 },
             ],
@@ -189,6 +222,7 @@ export default [
     levels: [
       {
         level: 'BUT 2 · intermédiaire',
+        year: 2,
         items: [
           {
             claim: 'Je suis capable d’appliquer la procédure d’installation d’un système.',
@@ -201,7 +235,7 @@ export default [
           {
             claim: 'Je suis capable d’exécuter la mise en service d’un système en respectant la procédure.',
             proof: ENEDIS,
-            text: 'Participation à des mises en service de protections HTA chez des clients en 20 kV. Sur site : identification des constituants, évaluation des risques par un TOP (temps d’observation préalable) et des VAT (vérifications d’absence de tension), choix des gants selon le niveau de tension et des outils selon l’usage. Des mesures vérifient la conformité du compteur ou des disjoncteurs HTA par rapport au cahier des charges. En fin de mise en service, un rapport et une fiche de synthèse sont remis.',
+            text: 'Participation à des mises en service de protections HTA chez des clients en 20 kV. Sur site : identification des constituants de la chaîne, évaluation des risques par un TOP (temps d’observation préalable) et des VAT (vérifications d’absence de tension), choix des gants selon le niveau de tension et des outils selon l’usage. Des mesures vérifient la conformité du compteur et de l’ensemble des protections HTA du point de livraison par rapport au cahier des charges. En fin de mise en service, un rapport et une fiche de synthèse sont remis.',
             images: [
               { src: 'images/competences/cellules-de-protection-hta.webp', caption: 'Cellules de protection HTA', alt: 'Cellules de protection HTA', kind: 'photo', w: 1280, h: 640 },
               { src: 'images/competences/disjoncteurs-hta.webp', caption: 'Disjoncteurs HTA', alt: 'Disjoncteurs HTA', kind: 'photo', w: 1280, h: 865 },

@@ -7,6 +7,7 @@ import { competences, findProject, findImage } from '../content'
 import { asset } from '../utils/typo'
 import ImageLightbox from '../components/ImageLightbox.vue'
 import AppIcon from '../components/AppIcon.vue'
+import MediaCarousel from '../components/MediaCarousel.vue'
 
 const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15', 'bg-rose/40']
 
@@ -24,15 +25,27 @@ function proofs(item) {
 
 // Images de la page (pour l'agrandissement, dans l'ordre de lecture)
 const allImages = computed(() =>
-  competences.flatMap((c) => c.levels.flatMap((l) => l.items.flatMap((it) => (it.images ?? []).map(findImage)))),
+  competences.flatMap((c) =>
+    c.levels.flatMap((l) => l.items.flatMap((it) => [...(it.images ?? []), ...(it.carousel ?? [])].map(findImage))),
+  ),
 )
+const hasMedia = (it) => (it.images?.length ?? 0) + (it.carousel?.length ?? 0) > 0
+// Images marquées small (photo floue) : petites, à côté du texte
+const onlySmall = (it) => it.images?.length > 0 && !it.carousel?.length && it.images.map(findImage).every((g) => g.small)
+const SMALL_W = 320
+
+// Couleur selon l'année du BUT (champ year du niveau, sinon début de level)
+const yearOf = (l) => l.year ?? Number(/BUT\s*(\d)/.exec(l.level)?.[1]) ?? 0
+const TITLE = { 1: 'text-but1', 2: 'text-but2', 3: 'text-but3' }
+const BADGE = { 1: 'bg-but1-soft text-but1', 2: 'bg-but2-soft text-but2', 3: 'bg-but3 text-on-but3' }
 // Cadre d'une image dans une carte : à ses proportions, jamais rognée,
 // 360 px de haut au plus (photos en portrait) et jamais plus de 1,5 fois
 // sa largeur réelle (petites images), pour qu'elle reste nette.
 const MAX_H = 360
 function frameStyle(img) {
   if (!img.w || !img.h) return { aspectRatio: '4 / 3' }
-  const maxW = Math.round(Math.min(img.w * 1.5, MAX_H * (img.w / img.h)))
+  const cap = img.small ? Math.min(SMALL_W, img.w) : img.w * 1.5
+  const maxW = Math.round(Math.min(cap, MAX_H * (img.w / img.h)))
   return { aspectRatio: `${img.w} / ${img.h}`, maxWidth: `min(100%, ${maxW}px)` }
 }
 
@@ -98,13 +111,29 @@ const openAt = (src) => {
       </div>
 
       <div v-for="l in c.levels" :key="l.level" class="mt-8">
-        <h3 class="inline-flex rounded-full bg-cours px-3 py-1 font-sans text-sm font-bold text-cours-ink">{{ l.level }}</h3>
+        <h3
+          class="inline-flex rounded-full px-3 py-1 font-sans text-sm font-bold"
+          :class="BADGE[yearOf(l)] ?? 'bg-cours text-cours-ink'"
+        >
+          {{ l.level }}
+        </h3>
 
         <ul class="mt-4 space-y-5">
           <li v-for="it in l.items" :key="it.claim" class="card p-6">
-            <div :class="it.images?.length ? 'grid gap-6 md:grid-cols-[3fr_2fr]' : ''">
-              <div>
-                <h4 class="font-display text-xl font-semibold leading-snug text-title">{{ it.claim }}</h4>
+            <div
+              :class="
+                !hasMedia(it)
+                  ? ''
+                  : onlySmall(it)
+                    ? 'grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start'
+                    : 'grid gap-6 md:grid-cols-[3fr_2fr] md:items-start'
+              "
+            >
+              <!-- Texte : reste visible à côté des images pendant le défilement (ordinateur) -->
+              <div :class="hasMedia(it) ? 'md:sticky md:top-24' : ''">
+                <h4 class="font-display text-xl font-semibold leading-snug" :class="TITLE[yearOf(l)] ?? 'text-title'">
+                  {{ it.claim }}
+                </h4>
                 <p class="mt-3 flex flex-wrap items-center gap-2 text-sm">
                   <span class="text-muted">Preuve :</span>
                   <RouterLink
@@ -118,12 +147,21 @@ const openAt = (src) => {
                   </RouterLink>
                 </p>
                 <p class="text-justify-md mt-3">{{ it.text }}</p>
+                <!-- Liste à puces facultative : alignée à gauche, jamais justifiée -->
+                <ul v-if="it.list?.length" class="mt-2 space-y-1.5 text-left">
+                  <li v-for="el in it.list" :key="el" class="flex gap-2.5">
+                    <span class="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+                    <span>{{ el }}</span>
+                  </li>
+                </ul>
+                <p v-if="it.after" class="text-justify-md mt-2">{{ it.after }}</p>
               </div>
-              <div v-if="it.images?.length" class="grid gap-3" :class="it.images.length > 1 ? 'sm:grid-cols-2 md:grid-cols-1' : ''">
+              <div v-if="hasMedia(it)" class="grid gap-3" :class="it.images?.length > 1 ? 'sm:grid-cols-2 md:grid-cols-1' : ''">
                 <figure
-                  v-for="img in it.images.map(findImage)"
+                  v-for="img in (it.images ?? []).map(findImage)"
                   :key="img.src"
                   class="card flex flex-col items-center overflow-hidden p-2"
+                  :style="img.small ? { width: `${Math.min(SMALL_W, img.w) + 18}px`, maxWidth: '100%' } : null"
                 >
                   <button
                     type="button"
@@ -151,6 +189,14 @@ const openAt = (src) => {
                   </button>
                   <figcaption v-if="img.caption" class="w-full px-1.5 pb-1 pt-2 text-sm text-muted">{{ img.caption }}</figcaption>
                 </figure>
+                <!-- Carrousel facultatif, sous les autres images -->
+                <MediaCarousel
+                  v-if="it.carousel?.length"
+                  :images="it.carousel.map(findImage)"
+                  :label="`Images : ${it.claim}`"
+                  class="sm:col-span-2 md:col-span-1"
+                  @open="openAt"
+                />
               </div>
             </div>
           </li>
