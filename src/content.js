@@ -35,8 +35,13 @@ export function findCompetence(nameOrId) {
   return competences.find((c) => c.id === k || c.name.toLowerCase() === k)
 }
 
-/** Image de galerie (avec légende, kind, w, h) à partir de son chemin. */
+/**
+ * Image (avec légende, kind, w, h) : soit un objet déjà complet
+ * { src, caption, alt, kind, w, h }, rendu tel quel ; soit un chemin,
+ * cherché dans les galeries des projets.
+ */
 export function findImage(src) {
+  if (src && typeof src === 'object') return src
   for (const p of projects) {
     const img = (p.gallery ?? []).find((g) => g.src === src)
     if (img) return img

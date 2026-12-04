@@ -4,7 +4,7 @@
 // Contenu : src/data/competences.js
 import { computed, ref } from 'vue'
 import { competences, findProject, findImage } from '../content'
-import MediaFigure from '../components/MediaFigure.vue'
+import { asset } from '../utils/typo'
 import ImageLightbox from '../components/ImageLightbox.vue'
 import AppIcon from '../components/AppIcon.vue'
 
@@ -26,6 +26,16 @@ function proofs(item) {
 const allImages = computed(() =>
   competences.flatMap((c) => c.levels.flatMap((l) => l.items.flatMap((it) => (it.images ?? []).map(findImage)))),
 )
+// Cadre d'une image dans une carte : à ses proportions, jamais rognée,
+// 360 px de haut au plus (photos en portrait) et jamais plus de 1,5 fois
+// sa largeur réelle (petites images), pour qu'elle reste nette.
+const MAX_H = 360
+function frameStyle(img) {
+  if (!img.w || !img.h) return { aspectRatio: '4 / 3' }
+  const maxW = Math.round(Math.min(img.w * 1.5, MAX_H * (img.w / img.h)))
+  return { aspectRatio: `${img.w} / ${img.h}`, maxWidth: `min(100%, ${maxW}px)` }
+}
+
 const open = ref(null)
 const openAt = (src) => {
   const i = allImages.value.findIndex((g) => g.src === src)
@@ -109,8 +119,38 @@ const openAt = (src) => {
                 </p>
                 <p class="text-justify-md mt-3">{{ it.text }}</p>
               </div>
-              <div v-if="it.images?.length" class="grid gap-3" :class="it.images.length > 1 ? 'grid-cols-2 md:grid-cols-1' : ''">
-                <MediaFigure v-for="src in it.images" :key="src" :image="findImage(src)" @open="openAt" />
+              <div v-if="it.images?.length" class="grid gap-3" :class="it.images.length > 1 ? 'sm:grid-cols-2 md:grid-cols-1' : ''">
+                <figure
+                  v-for="img in it.images.map(findImage)"
+                  :key="img.src"
+                  class="card flex flex-col items-center overflow-hidden p-2"
+                >
+                  <button
+                    type="button"
+                    class="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl"
+                    :class="img.kind === 'schema' ? 'border border-line bg-paper p-1' : ''"
+                    :style="frameStyle(img)"
+                    @click="openAt(img.src)"
+                  >
+                    <img
+                      :src="asset(img.src)"
+                      :alt="img.alt ?? ''"
+                      :width="img.w"
+                      :height="img.h"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-contain"
+                    />
+                    <span
+                      class="absolute bottom-2 right-2 grid h-8 w-8 place-items-center rounded-full bg-surface/90 text-title shadow-sm transition-transform group-hover:scale-110"
+                      aria-hidden="true"
+                    >
+                      <AppIcon name="expand" />
+                    </span>
+                    <span class="sr-only">Agrandir l’image</span>
+                  </button>
+                  <figcaption v-if="img.caption" class="w-full px-1.5 pb-1 pt-2 text-sm text-muted">{{ img.caption }}</figcaption>
+                </figure>
               </div>
             </div>
           </li>
