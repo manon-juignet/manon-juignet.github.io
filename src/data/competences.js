@@ -14,9 +14,18 @@
 //                 { label: 'Alternance chez Enedis' } → bloc Alternance
 //                 Plusieurs preuves : une liste [{ … }, { … }]
 //      - text   : le texte de la carte
-//      - images : chemins d'images (public/…), ou [] : aucune image n’est
-//                 alors affichée. Exemple :
-//                 images: ['images/alternance/cellule-hta.webp']
+//      - images : liste d'images, ou [] : aucune image n’est alors affichée.
+//                 Deux formes possibles, mélangeables :
+//                 • le chemin d'une image d'un projet : la légende, le type et
+//                   la taille sont repris de la galerie du projet
+//                   'images/projets/borne-de-recharge/schema-fonctionnel.webp'
+//                 • un objet complet, pour une photo qui ne vient d'aucun projet
+//                   (fichiers dans public/images/competences/) :
+//                   { src: 'images/competences/armoire-de-comptage.webp',
+//                     caption: 'Armoire de comptage', alt: 'Armoire de comptage',
+//                     kind: 'photo', w: 634, h: 955 }
+//                   kind : 'photo' ou 'schema' (tableau, schéma : fond blanc) ;
+//                   w et h : largeur et hauteur en pixels
 //
 //  Astuce apostrophe : utilise ’ (apostrophe courbe) dans les textes.
 // ===================================================================
@@ -88,7 +97,9 @@ export default [
             claim: 'Je suis capable d’appliquer une procédure d’essai.',
             proof: [{ project: 'variateur-de-lumiere' }, { project: 'console-retrogaming' }],
             text: 'Après l’impression des cartes, test de continuité des pistes au multimètre pour repérer les coupures. Pour la console, une seconde phase analyse les signaux de la partie programmation : une tension nulle vaut 0, une tension maximale vaut 1.',
-            images: [],
+            images: [
+              { src: 'images/competences/signal-test-partie-programmation.webp', caption: 'Visualisation d’un signal de test de la partie programmation', alt: 'Visualisation d’un signal de test de la partie programmation', kind: 'photo', w: 368, h: 303 },
+            ],
           },
           {
             claim: 'Je suis capable d’identifier un dysfonctionnement.',
@@ -111,13 +122,17 @@ export default [
             claim: 'Je suis capable d’identifier les tests et mesures à mettre en place pour valider le fonctionnement d’un système.',
             proof: ENEDIS,
             text: 'Je vérifie les protections de clients qui produisent ou consomment de l’électricité en HTA (20 kV). Le disjoncteur et ses dispositifs sont logés dans des cellules. La procédure d’essai s’adapte à chaque client, aux points de test (qui varient selon le fabricant) et au matériel, comme la valise d’injection, tout en respectant un cahier des charges dimensionné selon le réseau, la puissance et le type de client.',
-            images: [],
+            images: [
+              { src: 'images/competences/cellules-de-protection-a-verifier.webp', caption: 'Cellules de protection à vérifier', alt: 'Cellules de protection à vérifier', kind: 'photo', w: 1280, h: 643 },
+            ],
           },
           {
             claim: 'Je suis capable de certifier le fonctionnement d’un nouvel équipement industriel.',
             proof: ENEDIS,
             text: 'La vérification suit un protocole et une liste de tests, exécutés en entier, pour contrôler chaque critère de la chaîne de protection. Les résultats sont consignés dans une fiche de synthèse, dont les valeurs changent d’un client à l’autre.',
-            images: [],
+            images: [
+              { src: 'images/competences/extrait-fiche-synthese.webp', caption: 'Extrait de la fiche de synthèse', alt: 'Extrait de la fiche de synthèse', kind: 'schema', w: 1097, h: 654 },
+            ],
           },
         ],
       },
@@ -136,13 +151,17 @@ export default [
             claim: 'Je suis capable d’exécuter l’entretien et le contrôle d’un système en respectant une procédure.',
             proof: ENEDIS,
             text: 'Maintenance des cellules de protection de clients en 20 kV : contrôles périodiques, réglage des seuils de déclenchement, et parfois modification de la configuration de l’automate qui pilote le disjoncteur.',
-            images: [],
+            images: [
+              { src: 'images/competences/automate-pilotant-le-disjoncteur.webp', caption: 'Automate pilotant le disjoncteur', alt: 'Automate pilotant le disjoncteur', kind: 'photo', w: 712, h: 660 },
+            ],
           },
           {
             claim: 'Je suis capable d’exécuter une opération de maintenance.',
             proof: ENEDIS,
             text: 'Interventions sur la chaîne de comptage des clients de plus de 36 kVA : vérification des mesures, relève des données, remplacement de la pile du compteur et contrôle du boîtier IP, avec un rapport à la fin de chaque intervention.',
-            images: [],
+            images: [
+              { src: 'images/competences/armoire-de-comptage.webp', caption: 'Armoire de comptage', alt: 'Armoire de comptage', kind: 'photo', w: 634, h: 955 },
+            ],
           },
           {
             claim: 'Je suis capable de diagnostiquer un dysfonctionnement dans un système.',
@@ -154,7 +173,9 @@ export default [
             claim: 'Je suis capable d’identifier la cause racine d’un dysfonctionnement.',
             proof: ENEDIS,
             text: 'Lors d’une recherche de pertes, le diagramme de Fresnel, observé au vérificateur de branchements, a montré deux fils de mesure de courant inversés : la consommation mesurée était environ deux tiers plus basse que la réalité.',
-            images: [],
+            images: [
+              { src: 'images/competences/diagramme-de-fresnel.webp', caption: 'Diagramme de Fresnel observé grâce au vérificateur de branchements', alt: 'Diagramme de Fresnel observé grâce au vérificateur de branchements', kind: 'photo', w: 1280, h: 678 },
+            ],
           },
         ],
       },
@@ -173,13 +194,18 @@ export default [
             claim: 'Je suis capable d’appliquer la procédure d’installation d’un système.',
             proof: ENEDIS,
             text: 'Mises en service d’armoires de comptage, avec installation du compteur et du boîtier IP, et identification des éléments de la chaîne de comptage et de leurs fonctions. Une analyse des risques guide le choix des EPI et des outils, notamment pour l’insertion des fusibles. Le travail se fait en binôme, avec une répartition des tâches adaptée à l’environnement.',
-            images: [],
+            images: [
+              { src: 'images/competences/insertion-de-fusibles.webp', caption: 'Insertion de fusibles pendant une mise en service', alt: 'Insertion de fusibles pendant une mise en service', kind: 'photo', w: 1107, h: 1400 },
+            ],
           },
           {
             claim: 'Je suis capable d’exécuter la mise en service d’un système en respectant la procédure.',
             proof: ENEDIS,
             text: 'Participation à des mises en service de protections HTA chez des clients en 20 kV. Sur site : identification des constituants, évaluation des risques par un TOP (temps d’observation préalable) et des VAT (vérifications d’absence de tension), choix des gants selon le niveau de tension et des outils selon l’usage. Des mesures vérifient la conformité du compteur ou des disjoncteurs HTA par rapport au cahier des charges. En fin de mise en service, un rapport et une fiche de synthèse sont remis.',
-            images: [],
+            images: [
+              { src: 'images/competences/cellules-de-protection-hta.webp', caption: 'Cellules de protection HTA', alt: 'Cellules de protection HTA', kind: 'photo', w: 1280, h: 640 },
+              { src: 'images/competences/disjoncteurs-hta.webp', caption: 'Disjoncteurs HTA', alt: 'Disjoncteurs HTA', kind: 'photo', w: 1280, h: 865 },
+            ],
           },
         ],
       },
