@@ -11,6 +11,14 @@
 //  - period : dates affichées telles quelles (ex. '2024 – 2026')
 //  - points : liste de courtes lignes, ou []
 //
+//  JOBS ÉTUDIANTS (jobs) : section « Jobs étudiants », juste après la
+//  frise, en petites cartes, du plus récent au plus ancien.
+//  - title  : intitulé du job
+//  - place  : employeur ou lieu, ou null
+//  - period : dates affichées telles quelles (ex. 'Juillet 2025')
+//  - rhythm : rythme (ex. '24 heures par semaine'), ou null
+//  - points : les missions, en une ou deux lignes
+//
 //  ALTERNANCE : le bloc détaillé « Alternance chez Enedis ».
 //  missions = une carte par mission (titre + texte).
 //
@@ -44,6 +52,51 @@ export const timeline = [
     place: null,
     description: null,
     points: [],
+  },
+]
+
+export const jobs = [
+  {
+    title: 'Intérimaire, trieuse (matin)',
+    place: null,
+    period: 'Juillet 2025',
+    rhythm: null,
+    points: ['Réception des commandes et organisation des cartons sur les palettes, puis mise à disposition sur le quai d’expédition pour Carrefour.'],
+  },
+  {
+    title: 'Cours particuliers, aide aux devoirs',
+    place: null,
+    period: 'Janvier à mai 2025',
+    rhythm: null,
+    points: ['Identification et rectification des lacunes, mise en place de la méthodologie et aide aux devoirs en mathématiques, niveau collège.'],
+  },
+  {
+    title: 'Employée polyvalente',
+    place: 'McDonald’s',
+    period: 'Août 2024',
+    rhythm: '24 heures par semaine',
+    points: ['Poste à frites, service à table, préparation des desserts et boissons, assemblage des commandes, drive et fermeture du restaurant (nettoyage).'],
+  },
+  {
+    title: 'Cours particuliers, aide aux devoirs et préparation au brevet des collèges',
+    place: null,
+    period: 'Janvier à juillet 2024',
+    rhythm: null,
+    points: ['Identification et rectification des lacunes, mise en place de la méthodologie et aide aux devoirs.'],
+  },
+  {
+    title: 'Employée polyvalente',
+    place: 'McDonald’s',
+    period: 'Août 2023',
+    rhythm: '24 heures par semaine',
+    points: ['Poste à frites, service à table, préparation des desserts et boissons, assemblage des commandes, drive.'],
+  },
+  {
+    title: 'Employée polyvalente en mairie, « dispositif argent de poche »',
+    place: 'Mairie de Saint-Méen-le-Grand',
+    period: 'Juillet à octobre 2022',
+    rhythm: '4 missions de 4 heures',
+    points: ['Assistance dans les différents services de la mairie, comme l’administration, le restaurant scolaire et les services techniques.'],
   },
 ]
 
