@@ -38,6 +38,14 @@
   --c-cours: 246 220 225;      /* #F6DCE1 rose clair */
   --c-cours-ink: 122 14 36;    /* #7A0E24 (8,5:1) */
 
+  /* Couleur des niveaux sur la page Compétences (titres / badges) */
+  --c-but1: 180 71 90;         /* #B4475A BUT 1, rose (5,1:1 sur carte) */
+  --c-but1-soft: 253 241 243;  /* #FDF1F3 fond du badge BUT 1 (4,8:1) */
+  --c-but2: 208 0 0;           /* #D00000 BUT 2, rouge = primary (5,5:1) */
+  --c-but2-soft: 252 224 218;  /* #FCE0DA fond du badge BUT 2 = pro (4,6:1) */
+  --c-but3: 56 4 14;           /* #38040E BUT 3, bordeaux = wine (17:1) */
+  --c-on-but3: 251 244 234;    /* #FBF4EA texte du badge BUT 3 (16:1) */
+
   --nav-h: 4rem;
 }
 
