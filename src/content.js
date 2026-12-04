@@ -9,6 +9,7 @@ import competencesData from './data/competences'
 export const site = frDeep(siteData)
 export const projects = frDeep(projectsData)
 export const timeline = frDeep(parcoursData.timeline ?? [])
+export const jobs = frDeep(parcoursData.jobs ?? [])
 export const alternance = frDeep(parcoursData.alternance ?? null)
 export const competences = frDeep(competencesData ?? [])
 export const tools = frDeep(parcoursData.tools ?? [])
