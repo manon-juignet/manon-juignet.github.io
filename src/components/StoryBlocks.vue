@@ -10,6 +10,7 @@
 import { asset } from '../utils/typo'
 import MediaFigure from './MediaFigure.vue'
 import MediaCarousel from './MediaCarousel.vue'
+import Via from './circuit/Via.vue'
 
 defineProps({
   // [{ title, body, media: [{ type: 'image', image } | { type: 'video', video }] }]
@@ -17,7 +18,6 @@ defineProps({
 })
 defineEmits(['open'])
 
-const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
 const isWide = (img) => img.kind === 'schema' && img.w / img.h >= 1.4
 const full = (m) => m.type === 'video' || (!m.image.placeholder && isWide(m.image))
 // Côte à côte jusqu'à 3 vraies images (un cadre « à venir » ne compte pas)
@@ -34,8 +34,20 @@ function spansFull(media, m) {
 </script>
 
 <template>
-  <ol class="space-y-8">
+  <ol class="space-y-12">
     <li v-for="(item, i) in items" :key="item.title">
+      <!-- Titre du bloc, branché sur le fil rouge : via, repère 01, 02… -->
+      <div class="relative mb-4 flex min-h-[40px] items-start">
+        <div aria-hidden="true" class="trunk-branch absolute top-[18.5px] h-[3px] bg-title" style="left: calc(-1 * var(--gap)); width: var(--gap)"></div>
+        <span aria-hidden="true" class="trunk-branch absolute top-[13.5px]" style="left: calc(-1 * var(--gap) - 6.5px)"><Via filled /></span>
+        <div aria-hidden="true" class="flex h-10 shrink-0 items-center">
+          <span class="h-[3px] w-4 bg-title sm:w-6"></span>
+          <Via />
+          <span class="h-[3px] w-2 bg-title"></span>
+          <span class="chip mr-3">{{ String(i + 1).padStart(2, '0') }}</span>
+        </div>
+        <h3 class="py-1.5 font-display text-2xl font-bold leading-tight">{{ item.title }}</h3>
+      </div>
       <div
         :class="
           side(item)
@@ -48,20 +60,7 @@ function spansFull(media, m) {
           class="card relative overflow-hidden p-6"
           :class="[i % 2 ? 'md:order-last' : '', !item.media.length ? 'max-w-3xl' : '', side(item) ? 'md:sticky md:top-24' : '']"
         >
-          <div
-            aria-hidden="true"
-            class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full"
-            :class="accents[i % accents.length]"
-          ></div>
-          <span
-            class="relative grid h-10 w-10 place-items-center rounded-full font-display text-lg font-semibold text-title"
-            :class="accents[i % accents.length]"
-            aria-hidden="true"
-          >
-            {{ String(i + 1).padStart(2, '0') }}
-          </span>
-          <h3 class="relative mt-4 text-xl font-semibold">{{ item.title }}</h3>
-          <p v-if="item.body" class="text-justify-md relative mt-2">{{ item.body }}</p>
+          <p v-if="item.body" class="text-justify-md relative">{{ item.body }}</p>
           <!-- Liste à puces facultative : alignée à gauche, jamais justifiée -->
           <ul v-if="item.list?.length" class="relative mt-2 space-y-1.5 text-left">
             <li v-for="el in item.list" :key="el" class="flex gap-2.5">

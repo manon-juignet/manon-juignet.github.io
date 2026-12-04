@@ -25,6 +25,7 @@ export default {
         blush: role('blush'),
         sand: role('sand'),
         rose: role('rose'),
+        trace: role('trace'),
         but1: role('but1'),
         'but1-soft': role('but1-soft'),
         but2: role('but2'),
@@ -39,7 +40,8 @@ export default {
         'cours-ink': role('cours-ink'),
       },
       fontFamily: {
-        display: ['"Fraunces Variable"', 'Georgia', 'serif'],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
         sans: ['"Atkinson Hyperlegible"', 'system-ui', 'sans-serif'],
       },
       height: {

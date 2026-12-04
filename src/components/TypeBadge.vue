@@ -13,7 +13,7 @@ const badge = computed(() => TYPES[props.type] ?? { label: props.type, classes: 
 </script>
 
 <template>
-  <span class="inline-flex items-center rounded-full px-3 py-0.5 text-xs font-bold" :class="badge.classes">
+  <span class="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-xs font-bold" :class="badge.classes">
     <span class="sr-only">Type de projet : </span>{{ badge.label }}
   </span>
 </template>

@@ -2,7 +2,7 @@
 import NavBar from './components/NavBar.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import ContactModal from './components/ContactModal.vue'
-import DecoBackground from './components/DecoBackground.vue'
+import CircuitTrunk from './components/circuit/CircuitTrunk.vue'
 import { useReducedMotion } from './composables/useReducedMotion'
 
 const reduced = useReducedMotion()
@@ -16,7 +16,7 @@ function skipToContent() {
 
 <template>
   <div class="relative flex min-h-screen flex-col">
-    <DecoBackground />
+    <CircuitTrunk />
 
     <button
       type="button"

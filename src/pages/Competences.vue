@@ -8,8 +8,9 @@ import { asset } from '../utils/typo'
 import ImageLightbox from '../components/ImageLightbox.vue'
 import AppIcon from '../components/AppIcon.vue'
 import MediaCarousel from '../components/MediaCarousel.vue'
+import SectionTitle from '../components/circuit/SectionTitle.vue'
+import Via from '../components/circuit/Via.vue'
 
-const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15', 'bg-rose/40']
 
 // Preuve(s) d'une carte → liens
 function proofs(item) {
@@ -58,9 +59,8 @@ const openAt = (src) => {
 
 <template>
   <div class="container-site pt-10 md:pt-16">
-    <header class="max-w-2xl">
-      <p class="eyebrow">Compétences</p>
-      <h1 class="mt-1 text-4xl font-semibold sm:text-5xl">Mes compétences du BUT GEII</h1>
+    <header>
+      <SectionTitle as="h1" tag="X3" kicker="Compétences">Mes compétences du BUT GEII</SectionTitle>
     </header>
 
     <!-- Sommaire -->
@@ -69,15 +69,10 @@ const openAt = (src) => {
         <li v-for="(c, i) in competences" :key="c.id">
           <RouterLink
             :to="{ hash: `#${c.id}` }"
-            class="card group relative flex h-full flex-col overflow-hidden p-5 no-underline hover:border-primary"
+            class="card press group relative flex h-full flex-col p-5 no-underline"
           >
-            <div
-              aria-hidden="true"
-              class="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full"
-              :class="accents[i % accents.length]"
-            ></div>
-            <span class="relative text-sm font-bold text-primary">{{ c.code }}</span>
-            <span class="relative mt-1 font-display text-2xl font-semibold text-title group-hover:text-primary">{{ c.name }}</span>
+            <span class="chip self-start">{{ c.code }}</span>
+            <span class="relative mt-2 font-display text-2xl font-bold text-title group-hover:text-primary">{{ c.name }}</span>
             <span class="relative mt-1 flex-1 text-sm text-muted">{{ c.title }}</span>
             <span class="relative mt-3 flex items-center gap-1 text-sm font-bold text-link">
               Voir les preuves <AppIcon name="arrow-right" class="transition-transform group-hover:translate-x-1" />
@@ -95,38 +90,36 @@ const openAt = (src) => {
       class="mt-20 scroll-mt-24"
       :aria-labelledby="`${c.id}-titre`"
     >
-      <div class="flex flex-wrap items-center gap-3">
-        <span
-          class="grid h-12 w-12 place-items-center rounded-full font-display text-lg font-semibold text-title"
-          :class="accents[ci % accents.length]"
-          aria-hidden="true"
-          >{{ c.code }}</span
-        >
-        <div>
-          <h2 :id="`${c.id}-titre`" class="text-3xl font-semibold sm:text-4xl">
-            <span class="sr-only">{{ c.code }} · </span>{{ c.name }}
-          </h2>
-          <p class="text-muted">{{ c.title }}</p>
-        </div>
-      </div>
+      <SectionTitle :id="`${c.id}-titre`" :tag="c.code">
+        <span class="sr-only">{{ c.code }} · </span>{{ c.name }}
+      </SectionTitle>
+      <p class="mt-1 pl-[54px] text-muted sm:pl-[88px]">{{ c.title }}</p>
 
       <div v-for="l in c.levels" :key="l.level" class="mt-8">
         <h3
-          class="inline-flex rounded-full px-3 py-1 font-sans text-sm font-bold"
+          class="inline-flex rounded-full px-3 py-1 font-mono text-sm font-bold"
           :class="BADGE[yearOf(l)] ?? 'bg-cours text-cours-ink'"
         >
           {{ l.level }}
         </h3>
 
-        <ul class="mt-4 space-y-5">
-          <li v-for="it in l.items" :key="it.claim" class="card p-6">
+        <!-- Cartes branchées sur un rail vertical par niveau -->
+        <ul class="mt-4 space-y-5 pl-10">
+          <li v-for="(it, k) in l.items" :key="it.claim" class="card relative p-6">
+            <span
+              aria-hidden="true"
+              class="absolute left-[-29.5px] w-[3px] bg-title"
+              :class="k === 0 ? 'top-[-18px] h-[48px]' : 'top-[-22px] h-[52px]'"
+            ></span>
+            <span aria-hidden="true" class="absolute left-[-28px] top-[28.5px] h-[3px] w-[26px] bg-title"></span>
+            <span aria-hidden="true" class="absolute left-[-34.5px] top-[23.5px]"><Via :filled="k % 2 === 0" /></span>
             <div
               :class="
                 !hasMedia(it)
                   ? ''
                   : onlySmall(it)
-                    ? 'grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start'
-                    : 'grid gap-6 md:grid-cols-[3fr_2fr] md:items-start'
+                    ? 'grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-start'
+                    : 'grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[3fr_2fr] md:items-start'
               "
             >
               <!-- Texte : reste visible à côté des images pendant le défilement (ordinateur) -->
@@ -156,7 +149,7 @@ const openAt = (src) => {
                 </ul>
                 <p v-if="it.after" class="text-justify-md mt-2">{{ it.after }}</p>
               </div>
-              <div v-if="hasMedia(it)" class="grid gap-3" :class="it.images?.length > 1 ? 'sm:grid-cols-2 md:grid-cols-1' : ''">
+              <div v-if="hasMedia(it)" class="grid grid-cols-[minmax(0,1fr)] gap-3" :class="it.images?.length > 1 ? 'sm:grid-cols-2 md:grid-cols-1' : ''">
                 <figure
                   v-for="img in (it.images ?? []).map(findImage)"
                   :key="img.src"
