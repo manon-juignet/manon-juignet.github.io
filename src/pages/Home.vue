@@ -1,5 +1,6 @@
 <script setup>
 import { site, featuredProjects } from '../content'
+import { asset } from '../utils/typo'
 import { useContact } from '../composables/useContact'
 import ProjectCard from '../components/ProjectCard.vue'
 import MediaFrame from '../components/MediaFrame.vue'
@@ -32,6 +33,16 @@ const { openContact } = useContact()
           <RouterLink to="/parcours" class="btn">
             Voir mon parcours <AppIcon name="arrow-right" />
           </RouterLink>
+          <a
+            v-if="site.cv"
+            :href="asset(site.cv)"
+            target="_blank"
+            rel="noopener"
+            class="btn"
+            :aria-label="`Mon CV (PDF${site.cvSize ? ', ' + site.cvSize : ''}, nouvel onglet)`"
+          >
+            <AppIcon name="download" /> Mon CV
+          </a>
         </div>
       </div>
 

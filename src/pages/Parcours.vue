@@ -138,7 +138,7 @@ const accents = ['bg-blush/45', 'bg-sand/45', 'bg-primary/15']
           <p class="mt-1 text-muted">Toutes ces informations sur une page, en PDF.</p>
         </div>
         <a v-if="site.cv" :href="asset(site.cv)" class="btn btn-primary" download>
-          <AppIcon name="download" /> Télécharger le CV (PDF)
+          <AppIcon name="download" /> Télécharger le CV (PDF<template v-if="site.cvSize">, {{ site.cvSize }}</template>)
         </a>
         <span v-else class="btn" aria-disabled="true">CV bientôt disponible</span>
       </div>

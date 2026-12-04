@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { site } from '../content'
-import { isPlaceholder } from '../utils/typo'
+import { isPlaceholder, asset } from '../utils/typo'
 import { useContact } from '../composables/useContact'
 import AppIcon from './AppIcon.vue'
 
@@ -90,6 +90,17 @@ const links = computed(() => [
               Voir le profil {{ l.label }}
               <AppIcon name="external" />
               <span class="sr-only">(nouvel onglet)</span>
+            </a>
+          </div>
+        </li>
+        <li v-if="site.cv" class="flex items-center gap-3 rounded-2xl border border-line bg-page/60 p-4">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-sand/40 text-tag-ink"><AppIcon name="download" /></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-sm text-muted">CV (PDF<template v-if="site.cvSize">, {{ site.cvSize }}</template>)</p>
+            <a :href="asset(site.cv)" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-bold">
+              Ouvrir mon CV
+              <AppIcon name="external" />
+              <span class="sr-only">(PDF<template v-if="site.cvSize">, {{ site.cvSize }}</template>, nouvel onglet)</span>
             </a>
           </div>
         </li>
