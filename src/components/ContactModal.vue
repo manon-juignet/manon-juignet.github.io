@@ -51,7 +51,7 @@ const links = computed(() => [
     @close="closeContact"
     @click="onDialogClick"
   >
-    <div class="relative overflow-hidden p-6 sm:p-8">
+    <div class="relative overflow-hidden p-7 sm:p-9">
 
       <div class="relative flex items-start justify-between gap-4">
         <div>
@@ -69,7 +69,7 @@ const links = computed(() => [
       </div>
 
       <ul class="relative mt-6 space-y-3">
-        <li class="flex flex-wrap items-center gap-3 rounded-lg border-2 border-title bg-page p-4">
+        <li class="flex flex-wrap items-center gap-3 frame bg-page p-4">
           <Via filled />
           <div class="min-w-0 flex-1">
             <p class="font-mono text-xs font-bold uppercase tracking-wide text-pro-ink">E-mail</p>
@@ -82,7 +82,7 @@ const links = computed(() => [
           </button>
         </li>
 
-        <li v-for="l in links" :key="l.key" class="flex items-center gap-3 rounded-lg border-2 border-title bg-page p-4">
+        <li v-for="l in links" :key="l.key" class="flex items-center gap-3 frame bg-page p-4">
           <Via />
           <div class="min-w-0 flex-1">
             <p class="font-mono text-xs font-bold uppercase tracking-wide text-pro-ink">{{ l.label }}</p>
@@ -93,7 +93,7 @@ const links = computed(() => [
             </a>
           </div>
         </li>
-        <li v-if="site.cv" class="flex items-center gap-3 rounded-lg border-2 border-title bg-page p-4">
+        <li v-if="site.cv" class="flex items-center gap-3 frame bg-page p-4">
           <Via filled />
           <div class="min-w-0 flex-1">
             <p class="font-mono text-xs font-bold uppercase tracking-wide text-pro-ink">CV (PDF<template v-if="site.cvSize">, {{ site.cvSize }}</template>)</p>

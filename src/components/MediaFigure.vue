@@ -23,7 +23,7 @@ const frameStyle = computed(() =>
 </script>
 
 <template>
-  <figure class="card flex h-full flex-col overflow-hidden" :class="compact ? 'p-1.5' : 'p-2'">
+  <figure class="frame flex h-full flex-col overflow-hidden" :class="compact ? 'p-1.5' : 'p-2'">
     <div v-if="image.placeholder" class="aspect-[4/3] w-full">
       <MediaFrame :image="null" />
     </div>

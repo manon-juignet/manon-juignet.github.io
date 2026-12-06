@@ -69,7 +69,7 @@ const openAt = (src) => {
         <li v-for="(c, i) in competences" :key="c.id">
           <RouterLink
             :to="{ hash: `#${c.id}` }"
-            class="card press group relative flex h-full flex-col p-5 no-underline"
+            class="card press group relative flex h-full flex-col p-6 no-underline"
           >
             <span class="chip self-start">{{ c.code }}</span>
             <span class="relative mt-2 font-display text-2xl font-bold text-title group-hover:text-primary">{{ c.name }}</span>
@@ -105,14 +105,14 @@ const openAt = (src) => {
 
         <!-- Cartes branchées sur un rail vertical par niveau -->
         <ul class="mt-4 space-y-5 pl-10">
-          <li v-for="(it, k) in l.items" :key="it.claim" class="card relative p-6">
+          <li v-for="(it, k) in l.items" :key="it.claim" class="card relative p-7">
             <span
               aria-hidden="true"
-              class="absolute left-[-29.5px] w-[3px] bg-title"
+              class="absolute left-[-29px] w-[3px] bg-title"
               :class="k === 0 ? 'top-[-18px] h-[48px]' : 'top-[-22px] h-[52px]'"
             ></span>
-            <span aria-hidden="true" class="absolute left-[-28px] top-[28.5px] h-[3px] w-[26px] bg-title"></span>
-            <span aria-hidden="true" class="absolute left-[-34.5px] top-[23.5px]"><Via :filled="k % 2 === 0" /></span>
+            <span aria-hidden="true" class="absolute left-[-27.5px] top-[28.5px] h-[3px] w-[26px] bg-title"></span>
+            <span aria-hidden="true" class="absolute left-[-34px] top-[23.5px]"><Via :filled="k % 2 === 0" /></span>
             <div
               :class="
                 !hasMedia(it)
@@ -153,7 +153,7 @@ const openAt = (src) => {
                 <figure
                   v-for="img in (it.images ?? []).map(findImage)"
                   :key="img.src"
-                  class="card flex flex-col items-center overflow-hidden p-2"
+                  class="frame flex flex-col items-center overflow-hidden p-2"
                   :style="img.small ? { width: `${Math.min(SMALL_W, img.w) + 18}px`, maxWidth: '100%' } : null"
                 >
                   <button

@@ -101,12 +101,11 @@ const SYMBOLS = [
       <SectionTitle id="en-bref" tag="X1">En bref</SectionTitle>
       <CircuitBus class="mt-8">
         <ul class="grid gap-6" :class="site.highlights.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'">
-          <li v-for="(h, i) in site.highlights" :key="h.label" class="card flex flex-col gap-1.5 p-5">
+          <li v-for="(h, i) in site.highlights" :key="h.label" class="card flex flex-col gap-1.5 p-6">
             <div class="mb-2 flex items-center justify-between" aria-hidden="true">
-              <svg width="40" height="18" viewBox="0 0 40 18" fill="none" class="stroke-primary" stroke-width="2.5" stroke-linejoin="round">
+              <svg width="40" height="18" viewBox="0 0 40 18" fill="none" class="stroke-primary" stroke-width="2" stroke-linejoin="round">
                 <path :d="SYMBOLS[i % SYMBOLS.length]" />
               </svg>
-              <span class="font-mono text-xs font-bold text-muted">X1.{{ i + 1 }}</span>
             </div>
             <span class="eyebrow">{{ h.label }}</span>
             <span class="font-bold text-title">{{ h.value }}</span>

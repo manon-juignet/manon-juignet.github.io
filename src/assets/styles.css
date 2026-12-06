@@ -158,18 +158,24 @@
     );
   }
 
-  /* Carte en relief : bordure foncée, ombre pleine pêche ; .card-pro :
+  /* Carte en relief : bordure fine, ombre pleine pêche ; .card-pro :
      ombre rouge foncé (cartes projets, chiffres clés) */
   .card {
     --sh: rgb(var(--c-blush));
     @apply bg-surface;
-    border: 2px solid rgb(var(--c-title));
-    border-radius: 10px;
-    box-shadow: 5px 5px 0 var(--sh);
+    border: 1.5px solid rgb(var(--c-title) / 0.85);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--sh);
   }
   .card-pro {
     --sh: rgb(var(--c-pro-ink));
-    box-shadow: 6px 6px 0 var(--sh);
+  }
+
+  /* Cadre d'image ou de vidéo : même bordure fine, sans relief */
+  .frame {
+    @apply bg-surface;
+    border: 1.5px solid rgb(var(--c-title) / 0.85);
+    border-radius: 12px;
   }
 
   /* Étiquette technique (repères X1, P1, dates) */
@@ -246,11 +252,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Fil rouge masqué (écran très étroit) : pas de branchement */
-html[data-trunk='off'] .trunk-branch {
-  display: none;
 }
 
 /* ------------------------------------------------------------------
