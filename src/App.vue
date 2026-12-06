@@ -29,10 +29,10 @@ function skipToContent() {
 
     <NavBar />
 
-    <main id="contenu" tabindex="-1" class="relative flex-1 overflow-clip focus:outline-none">
+    <main id="contenu" tabindex="-1" class="relative flex-1 overflow-x-clip focus:outline-none">
       <!-- Pistes claires en fond (sauf l'accueil, qui a son propre circuit) -->
       <CircuitBackdrop v-if="route.name && route.name !== 'home'" />
-      <div class="relative z-[1]">
+      <div class="relative z-[1] pb-8">
         <RouterView v-slot="{ Component, route: r }">
           <Transition :name="reduced ? 'none' : 'fade'" mode="out-in">
             <component :is="Component" :key="r.path" />
