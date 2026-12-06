@@ -2,10 +2,12 @@
 import NavBar from './components/NavBar.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import ContactModal from './components/ContactModal.vue'
-import CircuitTrunk from './components/circuit/CircuitTrunk.vue'
+import CircuitBackdrop from './components/circuit/CircuitBackdrop.vue'
+import { useRoute } from 'vue-router'
 import { useReducedMotion } from './composables/useReducedMotion'
 
 const reduced = useReducedMotion()
+const route = useRoute()
 
 // Lien d'évitement : un bouton (et non un lien #ancre, qui changerait la
 // route en mode hash) qui place le focus clavier sur le contenu principal.
@@ -16,7 +18,6 @@ function skipToContent() {
 
 <template>
   <div class="relative flex min-h-screen flex-col">
-    <CircuitTrunk />
 
     <button
       type="button"
@@ -28,12 +29,16 @@ function skipToContent() {
 
     <NavBar />
 
-    <main id="contenu" tabindex="-1" class="flex-1 focus:outline-none">
-      <RouterView v-slot="{ Component, route }">
-        <Transition :name="reduced ? 'none' : 'fade'" mode="out-in">
-          <component :is="Component" :key="route.path" />
-        </Transition>
-      </RouterView>
+    <main id="contenu" tabindex="-1" class="relative flex-1 overflow-clip focus:outline-none">
+      <!-- Pistes claires en fond (sauf l'accueil, qui a son propre circuit) -->
+      <CircuitBackdrop v-if="route.name && route.name !== 'home'" />
+      <div class="relative z-[1]">
+        <RouterView v-slot="{ Component, route: r }">
+          <Transition :name="reduced ? 'none' : 'fade'" mode="out-in">
+            <component :is="Component" :key="r.path" />
+          </Transition>
+        </RouterView>
+      </div>
     </main>
 
     <SiteFooter />

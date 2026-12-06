@@ -36,10 +36,8 @@ function spansFull(media, m) {
 <template>
   <ol class="space-y-12">
     <li v-for="(item, i) in items" :key="item.title">
-      <!-- Titre du bloc, branché sur le fil rouge : via, repère 01, 02… -->
+      <!-- Titre du bloc : petite piste, via, repère 01, 02… -->
       <div class="relative mb-4 flex min-h-[40px] items-start">
-        <div aria-hidden="true" class="trunk-branch absolute top-[18.5px] h-[3px] bg-title" style="left: calc(-1 * var(--gap)); width: var(--gap)"></div>
-        <span aria-hidden="true" class="trunk-branch absolute top-[13.5px]" style="left: calc(-1 * var(--gap) - 6.5px)"><Via filled /></span>
         <div aria-hidden="true" class="flex h-10 shrink-0 items-center">
           <span class="h-[3px] w-4 bg-title sm:w-6"></span>
           <Via />
@@ -57,7 +55,7 @@ function spansFull(media, m) {
       >
         <!-- Texte -->
         <div
-          class="card relative overflow-hidden p-6"
+          class="card relative overflow-hidden p-7"
           :class="[i % 2 ? 'md:order-last' : '', !item.media.length ? 'max-w-3xl' : '', side(item) ? 'md:sticky md:top-24' : '']"
         >
           <p v-if="item.body" class="text-justify-md relative">{{ item.body }}</p>
@@ -74,7 +72,7 @@ function spansFull(media, m) {
         <!-- Images (1 à 3) à côté du texte -->
         <div v-if="side(item)" class="grid gap-4 sm:grid-flow-row-dense sm:grid-cols-2">
           <template v-for="m in item.media" :key="m.type === 'video' ? m.video.src : m.image.src ?? m.image.name">
-            <figure v-if="m.type === 'video'" class="card overflow-hidden p-2 sm:col-span-2">
+            <figure v-if="m.type === 'video'" class="frame overflow-hidden p-2 sm:col-span-2">
               <video
                 :src="asset(m.video.src)"
                 :poster="m.video.poster ? asset(m.video.poster) : undefined"

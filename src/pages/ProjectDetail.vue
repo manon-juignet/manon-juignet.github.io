@@ -91,7 +91,7 @@ const skills = computed(() =>
   <article v-if="project" class="pt-8 md:pt-12">
     <!-- En-tête -->
     <header class="container-site">
-      <div class="card p-6 md:p-8">
+      <div class="card p-7 md:p-9">
         <RouterLink to="/projets" class="inline-flex items-center gap-1 font-mono text-sm font-bold">
           <AppIcon name="arrow-left" /> Tous les projets
         </RouterLink>
@@ -109,9 +109,9 @@ const skills = computed(() =>
             <li
               v-for="tag in project.tags"
               :key="tag"
-              class="inline-flex items-center gap-1.5 rounded bg-tag px-2.5 py-1 font-mono text-sm font-bold text-tag-ink"
+              class="inline-flex items-center rounded bg-tag px-2.5 py-1 font-mono text-sm font-bold text-tag-ink"
             >
-              <span class="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>{{ tag }}
+              {{ tag }}
             </li>
           </ul>
           <a v-if="project.github" :href="project.github" target="_blank" rel="noopener" class="btn px-4 py-1.5 text-sm">
@@ -125,7 +125,7 @@ const skills = computed(() =>
     <!-- Image principale : un clic l'agrandit (masquée avec hideCover) -->
     <div v-if="!project.hideCover" class="container-site mt-10">
       <div
-        class="card overflow-hidden p-3"
+        class="frame overflow-hidden p-3"
         :class="cover.narrow ? 'mx-auto' : ''"
         :style="cover.frame"
       >
@@ -155,7 +155,7 @@ const skills = computed(() =>
     <!-- Gros chiffres -->
     <section v-if="details.stats?.length" class="container-site mt-12" aria-label="Chiffres clés">
       <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div v-for="s in details.stats" :key="s.label" class="card stat flex flex-col-reverse gap-1 p-6">
+        <div v-for="s in details.stats" :key="s.label" class="card stat flex flex-col-reverse gap-1 p-7">
           <dt class="text-on-wine/90">{{ s.label }}</dt>
           <dd class="font-display text-4xl font-bold text-on-wine">{{ s.value }}</dd>
         </div>
@@ -164,7 +164,7 @@ const skills = computed(() =>
 
     <!-- Ce que j'en retiens -->
     <section v-if="details.lesson" class="container-site mt-12">
-      <div class="on-dark card lesson relative overflow-hidden p-8 md:p-10">
+      <div class="on-dark card lesson relative overflow-hidden p-9 md:p-11">
         <div aria-hidden="true" class="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-primary/30"></div>
         <h2 class="eyebrow relative font-sans text-on-wine">Ce que j’en retiens</h2>
         <p class="relative mt-3 max-w-3xl font-display text-2xl leading-snug text-on-wine">{{ details.lesson }}</p>
@@ -174,7 +174,7 @@ const skills = computed(() =>
     <!-- Galerie : images restantes (masquée si tout est dans les blocs) -->
     <section v-if="leftover.length || leftoverVideo" class="container-site mt-16" aria-labelledby="galerie-titre">
       <SectionTitle id="galerie-titre" tag="X2" class="mb-8">{{ story.some((it) => it.media.length) ? 'Autres images' : 'Galerie' }}</SectionTitle>
-      <figure v-if="leftoverVideo" class="card mb-4 overflow-hidden p-2">
+      <figure v-if="leftoverVideo" class="frame mb-4 overflow-hidden p-2">
         <video
           :src="asset(leftoverVideo.src)"
           :poster="leftoverVideo.poster ? asset(leftoverVideo.poster) : undefined"
@@ -197,9 +197,8 @@ const skills = computed(() =>
         <li v-for="s in skills" :key="s.name + s.text">
           <RouterLink
             :to="s.competence ? { path: '/competences', hash: `#${s.competence.id}` } : '/competences'"
-            class="card press group flex h-full items-start gap-4 p-5 no-underline"
+            class="card press group flex h-full items-start gap-4 p-6 no-underline"
           >
-            <span v-if="s.competence" class="chip mt-1 shrink-0" aria-hidden="true">{{ s.competence.code }}</span>
             <span class="flex-1">
               <span class="block font-display text-lg font-bold text-title group-hover:text-primary">{{ s.name }}</span>
               <span class="mt-0.5 block text-ink">{{ s.text }}</span>
@@ -219,7 +218,7 @@ const skills = computed(() =>
       <RouterLink
         v-if="nav.previous"
         :to="`/projets/${nav.previous.slug}`"
-        class="card press group flex flex-col gap-1 p-5 no-underline"
+        class="card press group flex flex-col gap-1 p-6 no-underline"
       >
         <span class="flex items-center gap-1 font-mono text-xs text-muted"><AppIcon name="arrow-left" /> Projet précédent</span>
         <span class="font-display text-lg font-bold text-title group-hover:text-primary">{{ nav.previous.title }}</span>
@@ -228,7 +227,7 @@ const skills = computed(() =>
       <RouterLink
         v-if="nav.next"
         :to="`/projets/${nav.next.slug}`"
-        class="card press group flex flex-col items-end gap-1 p-5 text-right no-underline"
+        class="card press group flex flex-col items-end gap-1 p-6 text-right no-underline"
       >
         <span class="flex items-center gap-1 font-mono text-xs text-muted">Projet suivant <AppIcon name="arrow-right" /></span>
         <span class="font-display text-lg font-bold text-title group-hover:text-primary">{{ nav.next.title }}</span>

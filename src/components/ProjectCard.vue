@@ -1,5 +1,5 @@
 <script setup>
-// Carte projet en relief : repère P1, P2… sur l'image, filet sous l'image,
+// Carte projet en relief : filet sous l'image,
 // petite piste coudée terminée par un via rouge, étiquettes mono.
 // Toute la carte est un lien (elle s'enfonce au survol).
 import TypeBadge from './TypeBadge.vue'
@@ -14,9 +14,8 @@ defineProps({
 
 <template>
   <article class="card card-pro press group relative flex flex-col overflow-hidden">
-    <div class="relative aspect-[4/3] overflow-hidden border-b-2 border-title bg-surface">
+    <div class="relative aspect-[4/3] overflow-hidden border-b-[1.5px] border-title/85 bg-surface">
       <MediaFrame :image="project.image" />
-      <span v-if="index !== null" class="chip absolute left-3 top-3">P{{ index + 1 }}</span>
       <svg
         aria-hidden="true"
         width="130"
@@ -24,13 +23,13 @@ defineProps({
         viewBox="0 0 130 56"
         class="absolute -bottom-[2px] right-0 overflow-visible text-title"
       >
-        <path d="M0 54 H54 L74 34 H112" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+        <path d="M0 54 H54 L74 34 H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
         <circle cx="54" cy="54" r="5" class="fill-surface" stroke="currentColor" stroke-width="2.5" />
         <circle cx="116" cy="34" r="7" class="fill-primary" stroke="currentColor" stroke-width="2.5" />
       </svg>
     </div>
 
-    <div class="flex flex-1 flex-col gap-3 p-5">
+    <div class="flex flex-1 flex-col gap-3 p-6">
       <div class="flex flex-wrap items-center gap-2 text-sm text-muted">
         <TypeBadge :type="project.type" />
         <span class="font-mono text-xs">{{ project.context }}</span>
@@ -51,9 +50,9 @@ defineProps({
         <li
           v-for="tag in project.tags"
           :key="tag"
-          class="inline-flex items-center gap-1.5 rounded bg-tag px-2 py-0.5 font-mono text-xs font-bold text-tag-ink"
+          class="inline-flex items-center rounded bg-tag px-2 py-0.5 font-mono text-xs font-bold text-tag-ink"
         >
-          <span class="h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>{{ tag }}
+          {{ tag }}
         </li>
       </ul>
 

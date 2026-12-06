@@ -53,7 +53,7 @@ function onTouchEnd(e) {
 
 <template>
   <section
-    class="card p-3 sm:p-4"
+    class="frame p-3 sm:p-4"
     role="region"
     aria-roledescription="carrousel"
     :aria-label="label"

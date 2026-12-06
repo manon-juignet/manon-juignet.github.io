@@ -29,7 +29,7 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
           <Via :filled="kind(item.kind).filled" :size="19" />
         </span>
 
-        <div class="card p-6">
+        <div class="card p-7">
           <div class="flex flex-wrap items-center gap-2 text-sm">
             <span class="rounded-full px-2.5 py-0.5 font-mono text-xs font-bold" :class="kind(item.kind).badge">
               {{ kind(item.kind).label }}
@@ -55,7 +55,7 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
       <p v-if="alternance.intro" class="eyebrow mt-2 pl-[54px] sm:pl-[88px]">{{ alternance.intro }}</p>
       <p v-if="alternance.place" class="mt-3 text-lg">{{ alternance.place }}</p>
 
-      <figure v-if="alternance.video?.src" class="card mt-8 max-w-3xl overflow-hidden p-3">
+      <figure v-if="alternance.video?.src" class="frame mt-8 max-w-3xl overflow-hidden p-3">
         <video
           :src="asset(alternance.video.src)"
           :poster="alternance.video.poster ? asset(alternance.video.poster) : undefined"
@@ -71,7 +71,7 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
 
       <CircuitBus class="mt-8">
         <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <li v-for="m in alternance.missions" :key="m.title" class="card p-6">
+          <li v-for="m in alternance.missions" :key="m.title" class="card p-7">
             <h3 class="font-display text-xl font-bold">{{ m.title }}</h3>
             <p class="text-justify-md mt-2">{{ m.body }}</p>
           </li>
@@ -101,7 +101,7 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
     <section v-if="competences.length" class="mt-20" aria-label="Compétences">
       <RouterLink
         to="/competences"
-        class="card card-pro press group flex items-center justify-between gap-4 p-6 no-underline md:p-8"
+        class="card card-pro press group flex items-center justify-between gap-4 p-7 no-underline md:p-9"
       >
         <span class="font-display text-2xl font-bold text-title group-hover:text-primary">Mes compétences du BUT GEII, avec mes preuves</span>
         <AppIcon name="arrow-right" class="shrink-0 text-2xl text-link transition-transform group-hover:translate-x-1" />
@@ -112,7 +112,7 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
     <section v-if="tools.length" class="mt-16" aria-labelledby="outils-titre">
       <SectionTitle id="outils-titre" tag="X4.3">Outils et logiciels</SectionTitle>
       <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <div v-for="group in tools" :key="group.title" class="card p-5">
+        <div v-for="group in tools" :key="group.title" class="card p-7">
           <h3 class="eyebrow">{{ group.title }}</h3>
           <ul class="mt-3 flex flex-wrap gap-2">
             <li v-for="s in group.items" :key="s" class="rounded bg-tag px-2.5 py-1 font-mono text-sm font-bold text-tag-ink">
@@ -125,7 +125,7 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
 
     <!-- CV -->
     <section class="mt-16">
-      <div class="card card-pro flex flex-col items-start gap-5 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+      <div class="card card-pro flex flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between md:p-9">
         <div>
           <h2 class="font-display text-2xl font-bold">Mon CV</h2>
           <p class="mt-1 text-muted">Toutes ces informations sur une page, en PDF.</p>
