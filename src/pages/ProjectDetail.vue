@@ -199,6 +199,7 @@ const skills = computed(() =>
             :to="s.competence ? { path: '/competences', hash: `#${s.competence.id}` } : '/competences'"
             class="card press group flex h-full items-start gap-4 p-6 no-underline"
           >
+            <span v-if="s.competence" class="chip mt-1 shrink-0" aria-hidden="true">{{ s.competence.code }}</span>
             <span class="flex-1">
               <span class="block font-display text-lg font-bold text-title group-hover:text-primary">{{ s.name }}</span>
               <span class="mt-0.5 block text-ink">{{ s.text }}</span>

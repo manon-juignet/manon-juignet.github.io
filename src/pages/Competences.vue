@@ -71,7 +71,8 @@ const openAt = (src) => {
             :to="{ hash: `#${c.id}` }"
             class="card press group relative flex h-full flex-col p-6 no-underline"
           >
-            <span class="relative font-display text-2xl font-bold text-title group-hover:text-primary">{{ c.name }}</span>
+            <span class="chip self-start">{{ c.code }}</span>
+            <span class="relative mt-2 font-display text-2xl font-bold text-title group-hover:text-primary">{{ c.name }}</span>
             <span class="relative mt-1 flex-1 text-sm text-muted">{{ c.title }}</span>
             <span class="relative mt-3 flex items-center gap-1 text-sm font-bold text-link">
               Voir les preuves <AppIcon name="arrow-right" class="transition-transform group-hover:translate-x-1" />
