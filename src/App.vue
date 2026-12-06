@@ -32,9 +32,13 @@ function skipToContent() {
     <main id="contenu" tabindex="-1" class="relative flex-1 overflow-x-clip focus:outline-none">
       <!-- Pistes claires en fond (sauf l'accueil, qui a son propre circuit) -->
       <CircuitBackdrop v-if="route.name && route.name !== 'home'" />
-      <div class="relative z-[1] pb-8">
+      <div data-page-content class="relative z-[1] pb-8">
         <RouterView v-slot="{ Component, route: r }">
-          <Transition :name="reduced ? 'none' : 'fade'" mode="out-in">
+          <!-- Fondu de page : durée explicite, pour qu'il se termine toujours,
+               même si transitionend ne se déclenche pas ; aucun fondu avec
+               « réduire les animations » -->
+          <component :is="Component" v-if="reduced" :key="r.path" />
+          <Transition v-else name="fade" mode="out-in" :duration="200">
             <component :is="Component" :key="r.path" />
           </Transition>
         </RouterView>

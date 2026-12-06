@@ -25,10 +25,15 @@ const PULSES = [
 
 const track = ref(null)
 const w = ref(1440)
+const measured = ref(false) // points masqués tant que la largeur n'est pas mesurée
 const d = computed(() => PTS.map(([x, y], i) => `${i ? 'L' : 'M'}${((x * w.value) / 1440).toFixed(1)} ${y}`).join(' '))
 let ro = null
 onMounted(() => {
-  const measure = () => (w.value = Math.max(1, Math.round(track.value.getBoundingClientRect().width)))
+  const measure = () => {
+    const nw = Math.max(1, Math.round(track.value.getBoundingClientRect().width))
+    if (nw !== w.value) w.value = nw // recalcul seulement si la largeur change
+    measured.value = true
+  }
   measure()
   ro = new ResizeObserver(measure)
   ro.observe(track.value)
@@ -39,12 +44,12 @@ onBeforeUnmount(() => ro?.disconnect())
 <template>
   <footer class="on-dark relative mt-16 bg-wine text-on-wine">
     <!-- Piste rouge en créneaux, via fixes et courant -->
-    <div ref="track" aria-hidden="true" class="pointer-events-none relative h-[26px]">
+    <div ref="track" aria-hidden="true" class="pointer-events-none relative h-[26px] overflow-x-clip">
       <svg class="absolute inset-0 h-full w-full overflow-visible" :viewBox="`0 0 ${w} 26`">
         <path :d="d" fill="none" class="stroke-primary" stroke-width="3" stroke-linejoin="round" />
       </svg>
       <span
-        v-for="(p, i) in PULSES"
+        v-for="(p, i) in measured ? PULSES : []"
         :key="'p' + i"
         class="footer-pulse"
         :class="p.tone === 'rose' ? 'pulse-rose' : 'pulse-cream'"
