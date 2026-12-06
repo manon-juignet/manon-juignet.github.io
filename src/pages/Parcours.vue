@@ -4,7 +4,7 @@ import { asset } from '../utils/typo'
 import AppIcon from '../components/AppIcon.vue'
 import SectionTitle from '../components/circuit/SectionTitle.vue'
 import CircuitBus from '../components/circuit/CircuitBus.vue'
-import Via from '../components/circuit/Via.vue'
+import Junction from '../components/circuit/Junction.vue'
 
 const KINDS = {
   formation: { label: 'Formation', filled: false, badge: 'bg-perso text-perso-ink' },
@@ -22,11 +22,13 @@ const kind = (k) => KINDS[k] ?? KINDS.experience
 
     <!-- Frise : un morceau de circuit, une piste verticale avec un via par
          étape (rouge : expérience, crème : formation) -->
-    <ol class="relative ml-[9px] mt-12 max-w-3xl space-y-8 border-l-[3px] border-title pl-8 sm:pl-10">
+    <ol data-circuit class="relative ml-[9px] mt-12 max-w-3xl space-y-8 border-l-[3px] border-title pl-8 sm:pl-10">
       <li v-for="(item, i) in timeline" :key="i" class="relative">
+        <!-- Branchement (médiane y = 34,5 px) depuis la piste de la frise ;
+             point centré sur la médiane de la piste verticale (bordure de 3 px) -->
         <span aria-hidden="true" class="absolute -left-8 top-[33px] h-[3px] w-8 bg-title sm:-left-10 sm:w-10"></span>
-        <span aria-hidden="true" class="absolute left-[calc(-2rem-10.5px)] top-[25px] sm:left-[calc(-2.5rem-10.5px)]">
-          <Via :filled="kind(item.kind).filled" :size="19" />
+        <span aria-hidden="true" class="absolute -left-8 top-[34.5px] h-0 w-0 sm:-left-10">
+          <Junction x="-1.5px" y="0px" :filled="kind(item.kind).filled" :size="19" />
         </span>
 
         <div class="card p-7">

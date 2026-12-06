@@ -23,7 +23,7 @@ defineProps({
         viewBox="0 0 130 56"
         class="absolute -bottom-[2px] right-0 overflow-visible text-title"
       >
-        <path d="M0 54 H54 L74 34 H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M0 54 H54 L74 34 H116" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
         <circle cx="54" cy="54" r="5" class="fill-surface" stroke="currentColor" stroke-width="2.5" />
         <circle cx="116" cy="34" r="7" class="fill-primary" stroke="currentColor" stroke-width="2.5" />
       </svg>

@@ -26,6 +26,7 @@ const vias = ref([]) // [x, y]
 const HEADER_H = 420
 const TEXT_MARGIN = 40 // distance minimale au texte
 const BOX_MARGIN = 16 // distance minimale aux cartes et images
+const CIRCUIT_MARGIN = 24 // distance minimale aux pistes bordeaux du contenu
 const TRACK_GAP = 18 // distance minimale entre deux pistes ou via
 const CORNER = 36 // coin coupé à 45°
 const FOOTER_GAP = 64 // marge au-dessus du pied de page (mt-16)
@@ -61,10 +62,23 @@ function obstacles(base) {
     range.selectNodeContents(n)
     for (const r of range.getClientRects()) if (r.width > 0 && r.height > 0) out.push({ r, m: TEXT_MARGIN })
   }
-  for (const el of base.querySelectorAll('figure,img,video,svg,.card,.frame,.chip,[data-title-piste],.btn')) {
+  for (const el of base.querySelectorAll('figure,img,video,svg,.card,.frame,.btn')) {
     if (el.closest('[data-backdrop]')) continue
     const r = el.getBoundingClientRect()
     if (r.width > 0 && r.height > 0) out.push({ r, m: BOX_MARGIN })
+  }
+  // pistes bordeaux du contenu (rails de cartes, rails des niveaux, frise) :
+  // une piste de fond ne s'en approche pas
+  for (const el of base.querySelectorAll('[data-circuit], [data-circuit] *')) {
+    const r = el.getBoundingClientRect()
+    if (r.width > 0 && r.height > 0) out.push({ r, m: CIRCUIT_MARGIN })
+  }
+  // étiquettes et rangées de titre (piste, via, repère, titre) : une piste
+  // de fond ne doit ni les toucher ni s'arrêter contre elles
+  for (const el of base.querySelectorAll('.chip,[data-title-row]')) {
+    if (el.closest('[data-backdrop]')) continue
+    const r = el.getBoundingClientRect()
+    if (r.width > 0 && r.height > 0) out.push({ r, m: TEXT_MARGIN })
   }
   return out
 }
@@ -134,12 +148,14 @@ function build(force = false) {
       const [x1, y1] = pts[i]
       const seg = Math.hypot(x1 - x0, y1 - y0)
       let stop = null
-      for (let s = STEP; s <= seg; s += STEP) {
+      // échantillons tous les STEP px, point d'arrivée (coude) compris
+      for (let s = Math.min(STEP, seg); ; s = Math.min(s + STEP, seg)) {
         const f = free(x0 + ((x1 - x0) * s) / seg, y0 + ((y1 - y0) * s) / seg, zone)
         if (!f.ok) {
           stop = { s, rect: f.rect }
           break
         }
+        if (s >= seg) break
       }
       if (!stop) {
         res.push(pts[i])
@@ -147,7 +163,17 @@ function build(force = false) {
       }
       // recul aléatoire avant l'obstacle
       const back = Math.max(0, stop.s - R(14, 60))
-      if (back < 8) return finish(res, minLen)
+      if (back < 8) {
+        // trop près du coude : on recule sur le segment précédent
+        if (res.length >= 2) {
+          const end = res.pop()
+          const prev = res[res.length - 1]
+          const L = Math.hypot(end[0] - prev[0], end[1] - prev[1])
+          const cut = L - R(14, 60)
+          if (cut > 8) res.push([prev[0] + ((end[0] - prev[0]) * cut) / L, prev[1] + ((end[1] - prev[1]) * cut) / L])
+        }
+        return finish(res, minLen)
+      }
       const ux = (x1 - x0) / seg
       const uy = (y1 - y0) / seg
       const p = [x0 + ux * back, y0 + uy * back]
@@ -310,6 +336,14 @@ const schedule = (delay = 120, force = false) => {
     build(f)
   }, delay)
 }
+// Dessin final, une fois la mise en page stabilisée (polices, page chargée
+// à la demande, fondu) : un minuteur à part, qu'aucun autre recalcul
+// n'annule
+let settleTimer = null
+const settle = () => {
+  clearTimeout(settleTimer)
+  settleTimer = setTimeout(() => build(true), 1000)
+}
 const onImageLoad = (e) => {
   if (e.target?.tagName === 'IMG') schedule(150, true)
 }
@@ -318,6 +352,10 @@ onMounted(() => {
   const main = host.value.parentElement
   const content = main.querySelector('[data-page-content]')
   schedule(450, true)
+  settle()
+  // les polices changent la largeur des titres sans changer la hauteur :
+  // on redessine une fois qu'elles sont chargées
+  document.fonts?.ready.then(() => schedule(60, true))
   ro = new ResizeObserver(() => schedule())
   ro.observe(content)
   main.addEventListener('load', onImageLoad, true)
@@ -326,13 +364,17 @@ onMounted(() => {
 onBeforeUnmount(() => {
   ro?.disconnect()
   clearTimeout(timer)
+  clearTimeout(settleTimer)
   host.value?.parentElement?.removeEventListener('load', onImageLoad, true)
   window.removeEventListener('resize', schedule)
 })
 // Changement de page : l'ancien dessin reste affiché jusqu'au nouveau
 watch(
   () => route.fullPath,
-  () => schedule(450, true),
+  () => {
+    schedule(450, true)
+    settle()
+  },
 )
 </script>
 

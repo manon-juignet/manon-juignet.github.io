@@ -9,7 +9,7 @@ import ImageLightbox from '../components/ImageLightbox.vue'
 import AppIcon from '../components/AppIcon.vue'
 import MediaCarousel from '../components/MediaCarousel.vue'
 import SectionTitle from '../components/circuit/SectionTitle.vue'
-import Via from '../components/circuit/Via.vue'
+import Junction from '../components/circuit/Junction.vue'
 
 
 // Preuve(s) d'une carte → liens
@@ -34,6 +34,15 @@ const hasMedia = (it) => (it.images?.length ?? 0) + (it.carousel?.length ?? 0) >
 // Images marquées small (photo floue) : petites, à côté du texte
 const onlySmall = (it) => it.images?.length > 0 && !it.carousel?.length && it.images.map(findImage).every((g) => g.small)
 const SMALL_W = 320
+
+// Rail vertical d'un niveau, tracé morceau par morceau dans chaque carte :
+// il part du badge (1re carte) ou du bas de la carte précédente et descend
+// jusqu'au point de la carte (y = 30 px) ; il continue jusqu'en bas de la
+// carte sauf pour la dernière.
+function railStyle(k, n) {
+  const top = k === 0 ? -18 : -22
+  return k === n - 1 ? { top: `${top}px`, height: `${30 - top}px` } : { top: `${top}px`, bottom: '-1px' }
+}
 
 // Couleur selon l'année du BUT (champ year du niveau, sinon début de level)
 const yearOf = (l) => l.year ?? Number(/BUT\s*(\d)/.exec(l.level)?.[1]) ?? 0
@@ -106,13 +115,12 @@ const openAt = (src) => {
         <!-- Cartes branchées sur un rail vertical par niveau -->
         <ul class="mt-4 space-y-5 pl-10">
           <li v-for="(it, k) in l.items" :key="it.claim" class="card relative p-7">
-            <span
-              aria-hidden="true"
-              class="absolute left-[-29px] w-[3px] bg-title"
-              :class="k === 0 ? 'top-[-18px] h-[48px]' : 'top-[-22px] h-[52px]'"
-            ></span>
-            <span aria-hidden="true" class="absolute left-[-27.5px] top-[28.5px] h-[3px] w-[26px] bg-title"></span>
-            <span aria-hidden="true" class="absolute left-[-34px] top-[23.5px]"><Via :filled="k % 2 === 0" /></span>
+            <!-- Rail du niveau (médiane x = -27,5 px), continu d'une carte à
+                 l'autre ; il s'arrête au centre du point de la dernière carte -->
+            <span aria-hidden="true" data-circuit class="absolute left-[-29px] w-[3px] bg-title" :style="railStyle(k, l.items.length)"></span>
+            <!-- Branchement vers la carte (médiane y = 30 px) -->
+            <span aria-hidden="true" data-circuit class="absolute left-[-27.5px] top-[28.5px] h-[3px] w-[26px] bg-title"></span>
+            <Junction :x="-27.5" :y="30" :filled="k % 2 === 0" />
             <div
               :class="
                 !hasMedia(it)

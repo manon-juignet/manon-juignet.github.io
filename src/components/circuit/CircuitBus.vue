@@ -9,7 +9,7 @@
 //   court branchement et un via vers chaque carte.
 // Les positions sont mesurées sur la grille réelle (slot).
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import Via from './Via.vue'
+import Junction from './Junction.vue'
 
 const X = -12 // abscisse du rail vertical (dans la marge, à gauche des cartes)
 const root = ref(null)
@@ -62,7 +62,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="relative pt-[30px]">
-    <div aria-hidden="true" class="pointer-events-none">
+    <div aria-hidden="true" data-circuit class="pointer-events-none">
       <!-- Raccord au titre : court retour vers la piste du titre, puis descente -->
       <template v-if="titleY !== null">
         <div class="absolute h-[3px] -translate-y-1/2 bg-title" :style="{ top: `${titleY}px`, left: `${X - 1.5}px`, width: `${-X + 1.5}px` }"></div>
@@ -85,15 +85,13 @@ onBeforeUnmount(() => {
         <!-- descentes vers chaque carte -->
         <template v-for="(x, i) in cols" :key="i">
           <div class="absolute top-0 h-[30px] w-[3px] bg-title" :style="{ left: `${x - 1.5}px` }"></div>
-          <span class="absolute z-[2] -translate-x-1/2 -translate-y-1/2" :style="{ left: `${x}px`, top: '30px' }">
-            <Via :filled="i % 2 === 0" />
-          </span>
+          <Junction :x="x" :y="30" :filled="i % 2 === 0" />
         </template>
       </template>
       <template v-else-if="single && titleY !== null">
         <template v-for="(y, i) in rows" :key="i">
           <div class="absolute h-[3px] -translate-y-1/2 bg-title" :style="{ top: `${y}px`, left: `${X}px`, width: `${-X}px` }"></div>
-          <span class="absolute -translate-x-1/2 -translate-y-1/2" :style="{ top: `${y}px`, left: `${X}px` }"><Via :filled="i % 2 === 0" /></span>
+          <Junction :x="X" :y="y" :filled="i % 2 === 0" />
         </template>
       </template>
     </div>
