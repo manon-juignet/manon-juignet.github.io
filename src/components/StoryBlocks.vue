@@ -37,7 +37,7 @@ function spansFull(media, m) {
   <ol class="space-y-12">
     <li v-for="(item, i) in items" :key="item.title">
       <!-- Titre du bloc : petite piste, via, repère 01, 02… -->
-      <div class="relative mb-4 flex min-h-[40px] items-start">
+      <div data-title-row class="relative mb-4 flex min-h-[40px] items-start">
         <div aria-hidden="true" class="flex h-10 shrink-0 items-center">
           <span class="h-[3px] w-4 bg-title sm:w-6"></span>
           <Via />

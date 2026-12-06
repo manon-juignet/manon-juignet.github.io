@@ -17,7 +17,7 @@ defineProps({
   <div>
   <p v-if="kicker" class="eyebrow mb-1 pl-[54px] sm:pl-[88px]">{{ kicker }}</p>
   <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
-    <div class="relative flex min-h-[50px] min-w-0 items-start md:min-h-16">
+    <div data-title-row class="relative flex min-h-[50px] min-w-0 items-start md:min-h-16">
       <!-- Petite piste, via, repère -->
       <div aria-hidden="true" class="flex h-[50px] shrink-0 items-center md:h-16">
         <span data-title-piste class="h-[3px] w-6 bg-title sm:w-11"></span>
