@@ -59,6 +59,16 @@ const router = createRouter({
   },
 })
 
+// Nouvelle page : on remonte en haut avant la transition (sauf retour
+// arrière / avant du navigateur, où scrollBehavior restaure la position,
+// et sauf ancre #…)
+let fromHistory = false
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => (fromHistory = true))
+router.beforeEach((to, from) => {
+  if (!fromHistory && !to.hash && to.path !== from.path) window.scrollTo({ top: 0, behavior: 'instant' })
+  fromHistory = false
+})
+
 // Titre de l'onglet
 router.afterEach((to) => {
   let title = to.meta.title
