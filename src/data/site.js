@@ -26,11 +26,16 @@ export default {
   availability: null,
 
   // « En bref » : petites cartes sous l'accroche (ajoute ou retire des lignes)
+  // Chaque carte peut mener quelque part :
+  //   to: '/parcours' ou '/parcours#alternance'  → page ou ancre du site
+  //   action: 'contact'                          → ouvre la fenêtre « Me contacter »
+  //   cta: 'Mon parcours'                        → texte du lien en bas de la carte
+  // Sans to ni action, la carte reste simple, sans lien.
   highlights: [
-    { label: 'Formation', value: 'BUT Génie Électrique et Informatique Industrielle, parcours Électricité et maîtrise de l’énergie (EME), IUT de Rennes' },
-    { label: 'Alternance', value: 'Enedis' },
-    { label: 'Recherche', value: 'Alternance et école d’ingénieurs dès septembre 2027' },
-    { label: 'Domaines', value: 'Réseaux électriques, électrotechnique, énergie' },
+    { label: 'Formation', value: 'BUT Génie Électrique et Informatique Industrielle, parcours Électricité et maîtrise de l’énergie (EME), IUT de Rennes', to: '/parcours', cta: 'Mon parcours' },
+    { label: 'Alternance', value: 'Enedis', to: '/parcours#alternance', cta: 'Mes missions' },
+    { label: 'Recherche', value: 'Alternance et école d’ingénieurs dès septembre 2027', action: 'contact', cta: 'Me contacter' },
+    { label: 'Domaines', value: 'Réseaux électriques, électrotechnique, énergie', to: '/competences', cta: 'Mes compétences' },
   ],
 
   // Phrases d'introduction des pages (null pour les masquer)

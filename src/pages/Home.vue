@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { site, featuredProjects } from '../content'
 import { asset } from '../utils/typo'
 import { useContact } from '../composables/useContact'
@@ -10,6 +11,13 @@ import CircuitBus from '../components/circuit/CircuitBus.vue'
 import HeroCircuit from '../components/circuit/HeroCircuit.vue'
 
 const { openContact } = useContact()
+
+// Carte « En bref » : lien interne, bouton (fenêtre Contact) ou simple carte
+const isContact = (h) => h.action === 'contact'
+const isLink = (h) => isContact(h) || !!h.to
+const cardTag = (h) => (isContact(h) ? 'button' : h.to ? RouterLink : 'div')
+const cardProps = (h) =>
+  isContact(h) ? { type: 'button', onClick: openContact } : h.to ? { to: h.to } : {}
 
 // Sinusoïde sous le nom (le via crème glisse dessus)
 function sine(x0, w, y0, amp, period, step = 4) {
@@ -32,7 +40,7 @@ const SYMBOLS = [
 <template>
   <div>
     <!-- Haut de page -->
-    <section class="relative overflow-hidden border-b-2 border-title bg-page">
+    <section class="relative overflow-hidden bg-page">
       <div class="container-site grid items-center gap-10 pb-14 pt-10 lg:grid-cols-[minmax(0,1fr)_540px] lg:gap-6 lg:py-16">
         <div class="relative z-[2] min-w-0">
           <p
@@ -101,14 +109,27 @@ const SYMBOLS = [
       <SectionTitle id="en-bref" tag="X1">En bref</SectionTitle>
       <CircuitBus class="mt-8">
         <ul class="grid gap-6" :class="site.highlights.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'">
-          <li v-for="(h, i) in site.highlights" :key="h.label" class="card flex flex-col gap-1.5 p-6">
-            <div class="mb-2 flex items-center justify-between" aria-hidden="true">
-              <svg width="40" height="18" viewBox="0 0 40 18" fill="none" class="stroke-primary" stroke-width="2" stroke-linejoin="round">
-                <path :d="SYMBOLS[i % SYMBOLS.length]" />
-              </svg>
-            </div>
-            <span class="eyebrow">{{ h.label }}</span>
-            <span class="font-bold text-title">{{ h.value }}</span>
+          <li v-for="(h, i) in site.highlights" :key="h.label" class="flex">
+            <component
+              :is="cardTag(h)"
+              v-bind="cardProps(h)"
+              class="card flex w-full flex-col gap-1.5 p-6 text-left no-underline"
+              :class="isLink(h) && 'bref-card press'"
+            >
+              <div class="mb-2 flex items-center justify-between" aria-hidden="true">
+                <svg width="40" height="18" viewBox="0 0 40 18" fill="none" class="stroke-primary" stroke-width="2" stroke-linejoin="round">
+                  <path :d="SYMBOLS[i % SYMBOLS.length]" />
+                </svg>
+              </div>
+              <span class="eyebrow">{{ h.label }}</span>
+              <span class="font-bold text-title">{{ h.value }}</span>
+              <span
+                v-if="isLink(h) && h.cta"
+                class="bref-go mt-auto flex items-center gap-1.5 pt-5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-primary"
+              >
+                {{ h.cta }} <AppIcon name="arrow-right" />
+              </span>
+            </component>
           </li>
         </ul>
       </CircuitBus>
@@ -134,6 +155,16 @@ const SYMBOLS = [
 </template>
 
 <style scoped>
+.bref-card {
+  --sh: rgb(var(--c-blush));
+}
+.bref-card:hover {
+  --sh: rgb(var(--c-rose));
+}
+.bref-card:focus-visible {
+  outline: 3px solid rgb(var(--c-primary));
+  outline-offset: 3px;
+}
 .sine-via {
   position: absolute;
   left: 0;
