@@ -9,7 +9,7 @@
 //  - Photo : dépose l'image dans public/images/ puis indique son nom
 //    dans photo.src (texte alt = description de l'image, obligatoire).
 //  - CV : dépose le PDF dans public/cv/ puis écris
-//      cv: 'cv/CV_Juignet_Manon.pdf',
+//      cv: 'cv/CV_Manon_Juignet.pdf',
 //    et sa taille dans cvSize (ex. '1 Mo').
 // ===================================================================
 
@@ -44,7 +44,7 @@ export default {
   github: null,
 
   photo: { src: 'images/manon-juignet.jpg', alt: 'Portrait de Manon Juignet' },
-  cv: 'cv/CV_Juignet_Manon.pdf',
+  cv: 'cv/CV_Manon_Juignet.pdf',
   // Taille du PDF, affichée à côté des liens vers le CV (à mettre à jour
   // si le fichier change)
   cvSize: '1 Mo',

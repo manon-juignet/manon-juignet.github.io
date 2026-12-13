@@ -87,9 +87,11 @@ export default [
       { src: 'images/projets/onduleur/simulation-mosfet-push-pull.webp', alt: 'Simulation finale : courant et tension d’un MOSFET', caption: 'Simulation finale : courant et tension d’un MOSFET', kind: 'schema', w: 556, h: 313 },
       { src: 'images/projets/onduleur/test-tensions-commande-mosfet.webp', alt: 'Test : tensions de commande des MOSFET à l’oscilloscope', caption: 'Test : tensions de commande des MOSFET à l’oscilloscope', kind: 'photo', w: 1600, h: 1200 },
       { src: 'images/projets/onduleur/test-sortie-entree-5v.webp', alt: 'Test : tension de sortie avec 5 V en entrée', caption: 'Test : tension de sortie avec 5 V en entrée', kind: 'schema', w: 721, h: 331 },
-      // Photo du routage à venir : remplacer « placeholder: true » par
-      // src: 'images/projets/onduleur/routage-carte.webp', w: …, h: …
-      { placeholder: true, name: 'routage-carte.webp', caption: 'Routage de la carte (photo à venir)', kind: 'schema' },
+      { src: 'images/projets/onduleur/schema-carte-1-4.webp', alt: 'Schéma de la carte, partie 1 sur 4 : alimentation et contrôleur', caption: 'Schéma de la carte (1/4) : alimentation et contrôleur', kind: 'schema', w: 1196, h: 827 },
+      { src: 'images/projets/onduleur/schema-carte-2-4.webp', alt: 'Schéma de la carte, partie 2 sur 4 : isolation galvanique', caption: 'Schéma de la carte (2/4) : isolation galvanique', kind: 'schema', w: 1192, h: 826 },
+      { src: 'images/projets/onduleur/schema-carte-3-4.webp', alt: 'Schéma de la carte, partie 3 sur 4 : partie puissance', caption: 'Schéma de la carte (3/4) : partie puissance', kind: 'schema', w: 1192, h: 825 },
+      { src: 'images/projets/onduleur/schema-carte-4-4.webp', alt: 'Schéma de la carte, partie 4 sur 4 : partie puissance', caption: 'Schéma de la carte (4/4) : partie puissance', kind: 'schema', w: 1201, h: 837 },
+      { src: 'images/projets/onduleur/routage-carte.webp', alt: 'Routage de la carte de l’onduleur', caption: 'Routage de la carte', kind: 'schema', w: 539, h: 794 },
     ],
     github: null,
     skills: [
@@ -120,7 +122,13 @@ export default [
             'un filtre coupé à 70 Hz, avec un condensateur film de 60 nF / 250 V et une bobine de 82 mH bobinée à la main.',
           ],
           after: 'En simulation, la sortie atteint environ 26 V efficaces avec un THD d’environ 8,9 % (exigence : moins de 10 %). Le rendement est d’environ 96,5 % sous PSIM et 96,6 % par le calcul. L’échauffement des MOSFET a été étudié : il n’y avait pas besoin de radiateurs.',
-          images: ['simulation-sortie-push-pull.webp', 'simulation-spectre-push-pull.webp', 'simulation-mosfet-push-pull.webp', 'routage-carte.webp'],
+          images: ['simulation-sortie-push-pull.webp', 'simulation-spectre-push-pull.webp', 'simulation-mosfet-push-pull.webp'],
+        },
+        {
+          title: 'Concevoir la carte',
+          body: 'Le schéma complet de la carte, en quatre parties, puis son routage.',
+          layout: 'carousel',
+          images: ['schema-carte-1-4.webp', 'schema-carte-2-4.webp', 'schema-carte-3-4.webp', 'schema-carte-4-4.webp', 'routage-carte.webp'],
         },
         { title: 'Tester la carte', body: 'Protocole par étapes : contrôle visuel, tests passifs (plan de masse, isolation galvanique, pistes, courts-circuits), tests sous tension par paliers (5 V, 10 V, 20 V, 36 V), puis test au point nominal avec wattmètres. Les tests passifs et la partie commande sont validés.', images: ['test-tensions-commande-mosfet.webp', 'test-sortie-entree-5v.webp'] },
         { title: 'Ce qui a coincé', body: 'La partie puissance n’est validée que jusqu’à 10 V : à 20 V et 36 V, la bobine sature, en présence ou non du transformateur réseau. Le courant de sortie a été limité à 1,1 A, en dessous des 6,25 A demandés : un compromis entre le THD, l’encombrement et le coût.', images: [] },
