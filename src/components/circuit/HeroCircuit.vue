@@ -1,25 +1,29 @@
 <script setup>
 // Circuit décoratif autour de la photo de l'accueil (540 × 500 unités,
-// centre de la photo en 270, 250). Les pistes pâles s'étendent sur tout le
-// haut de page et sortent par les bords ; les pistes foncées partent du bord
+// centre de la photo en 270, 250). Les pistes pâles s'étendent dans le haut
+// de page et finissent chacune sur un via pâle, sans être coupées par le bas
+// du haut de page ni par le menu ; les pistes foncées partent du bord
 // de la photo et se terminent par des via rouges.
 const PALE = [
   { d: 'M120 250 H-60 L-100 290 H-760', flow: { d: 1.4, delay: 0 } },
   { d: 'M164 144 L120 100 V20 L80 -20 H-420', flow: { d: 1.4, delay: -0.4 } },
   { d: 'M345 120 L380 85 H700' },
-  { d: 'M164 356 L120 400 V640' },
+  { d: 'M164 356 L120 400 V530' },
   { d: 'M400 325 L440 365 H700' },
   { d: 'M126 210 H-20 L-60 170 H-300 L-340 130 H-900', flow: { d: 2.2, delay: 0 } },
-  { d: 'M200 118 L170 88 V-120' },
+  { d: 'M200 118 L170 88 V-40' },
   { d: 'M410 210 H560 L600 170 H760', flow: { d: 1.4, delay: -0.7 } },
-  { d: 'M330 388 V460 L370 500 V640', flow: { d: 1.1, delay: 0 } },
-  { d: 'M210 388 V520 L170 560 H-200 L-240 600 H-760', flow: { d: 1.8, delay: -0.9 } },
-  { d: 'M-300 130 V-120' },
-  { d: 'M-200 560 V420 L-240 380 H-520' },
+  { d: 'M330 388 V460 L370 500 H480', flow: { d: 1.1, delay: 0 } },
+  { d: 'M210 388 V500 L170 540 H-200', flow: { d: 1.8, delay: -0.9 } },
+  { d: 'M-300 130 V-40' },
+  { d: 'M-200 540 V420 L-240 380 H-520' },
 ]
 const PALE_VIAS = [
-  [-60, 250], [-20, 210], [-300, 170], [-340, 130], [170, 88], [560, 210], [370, 500], [210, 520],
-  [-200, 560], [-240, 380], [120, 100], [80, -20], [380, 85], [120, 400], [440, 365],
+  [-60, 250], [-20, 210], [-300, 170], [-340, 130], [170, 88], [560, 210], [370, 500], [210, 500],
+  [-200, 540], [-240, 380], [120, 100], [80, -20], [380, 85], [120, 400], [440, 365],
+  // bouts de pistes
+  [-760, 290], [-420, -20], [700, 85], [120, 530], [700, 365], [-900, 130], [170, -40],
+  [760, 170], [480, 500], [-300, -40], [-520, 380],
 ]
 </script>
 
