@@ -48,9 +48,9 @@ export default {
   // valeur est null, aucun lien GitHub n’est affiché.
   github: null,
 
-  photo: { src: 'images/manon-juignet.jpg', alt: 'Portrait de Manon Juignet' },
+  photo: { src: 'images/manon-juignet.webp', alt: 'Portrait de Manon Juignet', w: 800, h: 800 },
   cv: 'cv/CV_Manon_Juignet.pdf',
   // Taille du PDF, affichée à côté des liens vers le CV (à mettre à jour
   // si le fichier change)
-  cvSize: '1 Mo',
+  cvSize: '90 Ko',
 }
